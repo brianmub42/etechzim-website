@@ -1,140 +1,106 @@
-
 import { motion } from 'framer-motion';
+import { MessageCircle, ArrowRight } from 'lucide-react';
+import { buildWhatsAppUrl, trackEvent } from '../utils/leadHelpers';
 
 const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.15 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
   return (
-    <section className="relative w-full min-h-screen flex items-center pt-[70px] overflow-hidden">
-      
-      {/* Decorative Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent2/20 rounded-full blur-[100px] -z-10 mix-blend-screen pointer-events-none"></div>
-      <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-accent3/20 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none"></div>
-      <div className="absolute bottom-1/4 left-1/2 w-[300px] h-[300px] bg-accent/10 rounded-full blur-[90px] -z-10 mix-blend-screen pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        
-        {/* Left Content */}
-        <motion.div 
-          className="max-w-[780px]"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+    <section className="relative w-full pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+        {/* Left Content — Clean, Calm, Spacious */}
+        <motion.div
+          className="lg:col-span-6"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 border border-accent/30 rounded-full px-4 py-1.5 mb-4 bg-accent/5 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-            <span className="text-xs font-bold uppercase tracking-widest text-accent">Leading Tech Innovation Partner</span>
-          </motion.div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-5">
+            Always On, Always There &bull; Harare&apos;s Tech &amp; Software Partner
+          </p>
 
-          <motion.p variants={itemVariants} className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold mb-8 opacity-70 pl-1">
-            Always On, Always There
-          </motion.p>
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-heading font-extrabold leading-[1.14] tracking-tight mb-6 text-textPrimary">
+            Beat Downtime. <span className="text-gradient">Automate Growth.</span>
+          </h1>
 
-          <motion.h1 variants={itemVariants} className="text-[clamp(2.3rem,8vw,4.5rem)] lg:text-7xl font-heading font-extrabold leading-[1.2] mb-6">
-            <span className="block pb-1 sm:whitespace-nowrap">Future-Ready</span>
-            <span className="block w-fit text-gradient pb-2 pr-[0.1em] overflow-visible">Technology</span>
-            <span className="block pt-1">Solutions</span>
-          </motion.h1>
+          <p className="text-muted text-lg leading-relaxed mb-10 max-w-xl">
+            We develop <span className="text-textPrimary font-medium">bespoke software</span> (web, mobile &amp; ClicknPay-integrated systems), supply{' '}
+            <span className="text-textPrimary font-medium">Pineapple Crown All-in-One PCs</span>, deploy{' '}
+            <span className="text-textPrimary font-medium">AI WhatsApp Bots</span>, and provide{' '}
+            <span className="text-textPrimary font-medium">3D Hologram Displays</span> across Zimbabwe.
+          </p>
 
-          <motion.p variants={itemVariants} className="text-muted text-lg md:text-xl leading-relaxed mb-10 max-w-[600px]">
-            eTechZim PVT LTD delivers cutting-edge technology designed to drive business profitability — from AI automation and holographic displays to custom computing infrastructure built for excellence across the region and beyond.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-14">
-            <a href="#services" className="bg-accent text-black font-semibold px-8 py-3.5 rounded-md hover:bg-opacity-90 transition-all text-center">
-              Explore Services →
+          {/* Clean Hierarchy: 1 Primary + 1 Calm Secondary */}
+          <div className="flex flex-wrap items-center gap-4 mb-12">
+            <a
+              href="#builder"
+              className="inline-flex items-center justify-center gap-2 bg-accent text-slate-950 font-semibold px-7 py-3.5 rounded-xl hover:brightness-110 transition-all text-sm sm:text-base"
+            >
+              Configure a PC / Quote <ArrowRight size={17} />
             </a>
-            <a href="#contact" className="bg-transparent border border-borderLine text-textPrimary font-semibold px-8 py-3.5 rounded-md hover:border-accent/50 hover:bg-accent/5 transition-all text-center">
-              Talk to us
+            <a
+              href={buildWhatsAppUrl("Hi eTechZim! I'd like a quote for my business.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'hero_cta' })}
+              className="inline-flex items-center justify-center gap-2 bg-bg2 border border-borderLine hover:border-slate-500 text-textPrimary font-medium px-6 py-3.5 rounded-xl transition-all text-sm sm:text-base"
+            >
+              <MessageCircle size={17} className="text-emerald-400" /> WhatsApp Sales
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8 border-t border-borderLine">
+          {/* Minimal, Easy-to-Scan Trust Metrics */}
+          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-borderLine max-w-md">
             <div>
-              <h4 className="text-2xl sm:text-3xl font-heading font-bold text-textPrimary">6+</h4>
-              <p className="text-xs sm:text-sm text-muted mt-1">Technology verticals</p>
+              <p className="text-2xl font-heading font-bold text-textPrimary">$580+</p>
+              <p className="text-xs text-muted mt-1">Pineapple Crown PCs</p>
             </div>
             <div>
-              <h4 className="text-2xl sm:text-3xl font-heading font-bold text-textPrimary">100%</h4>
-              <p className="text-xs sm:text-sm text-muted mt-1">Local expertise</p>
+              <p className="text-2xl font-heading font-bold text-textPrimary">&lt; 15 min</p>
+              <p className="text-xs text-muted mt-1">WhatsApp reply</p>
             </div>
-            <div className="col-span-2 sm:col-span-1">
-              <h4 className="text-2xl sm:text-3xl font-heading font-bold text-textPrimary">24/7</h4>
-              <p className="text-xs sm:text-sm text-muted mt-1">Technical support</p>
+            <div>
+              <p className="text-2xl font-heading font-bold text-textPrimary">12 Mo</p>
+              <p className="text-xs text-muted mt-1">Harare warranty</p>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
 
-        {/* Right Content - SVG Circuit */}
-        <div className="hidden lg:flex justify-center items-center">
-          <div className="w-[500px] h-[500px] animate-float relative flex justify-center items-center">
-            <svg viewBox="-50 -50 500 500" className="w-[120%] h-[120%] drop-shadow-2xl">
-              {/* Outer dashed ring */}
-              <circle cx="200" cy="200" r="160" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="4 4" className="animate-[spin_40s_linear_infinite]" style={{transformOrigin: '50% 50%'}} />
-              {/* Middle solid ring */}
-              <circle cx="200" cy="200" r="120" fill="none" stroke="var(--accent2)" strokeWidth="0.5" opacity="0.3" />
-              {/* Inner dashed ring */}
-              <circle cx="200" cy="200" r="80" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 6" className="animate-[spin_20s_linear_infinite_reverse]" style={{transformOrigin: '50% 50%'}} />
-              
-              {/* Center Core */}
-              <circle cx="200" cy="200" r="30" fill="url(#coreGradient)" />
-              <circle cx="200" cy="200" r="40" fill="none" stroke="var(--accent)" strokeWidth="2" opacity="0.5" className="animate-ping" style={{animationDuration: '3s'}} />
+        {/* Right Content — Uncluttered Hardware Showcase */}
+        <motion.div
+          className="lg:col-span-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <div className="bg-bg2 border border-borderLine rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-bg">
+              <img
+                src="/images/pineapple-crown-aio.jpg"
+                alt="Pineapple Crown All-in-One Desktop PC"
+                className="w-full h-full object-cover"
+              />
+            </div>
 
-              {/* Gradients */}
-              <defs>
-                <radialGradient id="coreGradient" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="var(--accent)" />
-                  <stop offset="100%" stopColor="var(--accent2)" />
-                </radialGradient>
-              </defs>
-
-              {/* Nodes and Lines */}
-              <g>
-                {/* Node 1 */}
-                <line x1="200" y1="40" x2="200" y2="120" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="200" cy="40" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="200" y="25" textAnchor="middle" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">AI SERVICES</text>
-                
-                {/* Node 2 */}
-                <line x1="338" y1="120" x2="269" y2="160" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="338" cy="120" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="355" y="115" textAnchor="start" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">HOLOGRAM</text>
-
-                {/* Node 3 */}
-                <line x1="338" y1="280" x2="269" y2="240" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="338" cy="280" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="355" y="290" textAnchor="start" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">NETWORK</text>
-
-                {/* Node 4 */}
-                <line x1="200" y1="360" x2="200" y2="280" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="200" cy="360" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="200" y="380" textAnchor="middle" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">SOFTWARE</text>
-
-                {/* Node 5 */}
-                <line x1="62" y1="280" x2="131" y2="240" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="62" cy="280" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="45" y="290" textAnchor="end" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">HARDWARE</text>
-
-                {/* Node 6 */}
-                <line x1="62" y1="120" x2="131" y2="160" stroke="var(--border)" strokeWidth="1" />
-                <circle cx="62" cy="120" r="6" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-                <text x="45" y="115" textAnchor="end" fill="var(--muted)" fontSize="10" className="font-sans font-bold tracking-wider">AV/SMART</text>
-              </g>
-            </svg>
+            <div className="pt-5 px-2 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/pineapple-crown-logo-light.png"
+                  alt="Pineapple Crown"
+                  className="h-10 w-10 object-contain flex-shrink-0"
+                />
+                <div>
+                  <p className="text-sm font-heading font-bold text-textPrimary">Pineapple Crown All-in-One Series</p>
+                  <p className="text-xs text-muted">Custom-built, energy-efficient &bull; Bulk fleet discounts up to 15%</p>
+                </div>
+              </div>
+              <a
+                href="#builder"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline whitespace-nowrap"
+              >
+                Build yours <ArrowRight size={15} />
+              </a>
+            </div>
           </div>
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

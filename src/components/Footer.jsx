@@ -1,41 +1,101 @@
+import { MessageCircle, Mail } from 'lucide-react';
+import { buildWhatsAppUrl, CONTACT_EMAIL, trackEvent } from '../utils/leadHelpers';
 
+const Footer = ({ onNavigate }) => {
+  const handleRoute = (e, path) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path);
+    }
+  };
 
-const Footer = () => {
   return (
-    <footer className="border-t border-borderLine bg-[#0a0c14] py-12 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-        
-        <div className="flex flex-col items-center md:items-start">
-          <div className="flex items-center gap-2">
-            <img 
-              src="/logo-transparent.png" 
-              alt="eTechZim Logo" 
-              className="h-8 w-auto object-contain"
-              onError={(e) => {
-                e.target.src = '/logo.png';
-              }}
-            />
-            <span className="hidden font-heading font-extrabold text-xl tracking-tighter text-textPrimary">
-              e<span className="text-accent">Tech</span>Zim
-            </span>
-          </div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-accent font-bold mt-2 opacity-80">
-            Always On, Always There
+    <footer className="border-t border-borderLine bg-[#0a0c14] py-14 px-6">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+        {/* Brand */}
+        <div className="md:col-span-1">
+          <a
+            href="/"
+            onClick={(e) => handleRoute(e, '/')}
+            className="inline-flex items-center mb-3 hover:opacity-90 transition-opacity"
+          >
+            <img src="/logo-transparent.png" alt="eTechZim PVT LTD Logo" className="h-9 w-auto object-contain" />
+          </a>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-accent font-bold mb-3">Always On, Always There</p>
+          <p className="text-xs text-muted leading-relaxed">
+            Harare-based enterprise technology &amp; software partner delivering Custom Software, Pineapple Crown All-in-One PCs, 3D Hologram Displays, AI WhatsApp Automation, and Zero-Downtime Networks across Zimbabwe &amp; SADC.
           </p>
         </div>
 
-        {/* Links */}
-        <ul className="flex flex-wrap justify-center gap-6 md:gap-8 font-sans text-sm text-muted">
-          <li><a href="#services" className="hover:text-accent transition-colors">Services</a></li>
-          <li><a href="#why" className="hover:text-accent transition-colors">About</a></li>
-          <li><a href="#products" className="hover:text-accent transition-colors">Products</a></li>
-          <li><a href="#contact" className="hover:text-accent transition-colors">Contact</a></li>
-        </ul>
-
-        {/* Copyright */}
-        <div className="text-xs text-muted/70">
-          © {new Date().getFullYear()} eTechZim PVT LTD. All rights reserved.
+        {/* Dedicated Solution Pages (SEO + Direct Access) */}
+        <div>
+          <h4 className="font-heading font-bold text-sm text-textPrimary uppercase tracking-wider mb-4">Solutions</h4>
+          <ul className="space-y-2.5 text-sm text-muted">
+            <li>
+              <a href="/pineapple-crown-all-in-one-pc" onClick={(e) => handleRoute(e, '/pineapple-crown-all-in-one-pc')} className="hover:text-accent transition-colors">
+                Pineapple Crown All-in-One PCs
+              </a>
+            </li>
+            <li>
+              <a href="/hologram-displays-zimbabwe" onClick={(e) => handleRoute(e, '/hologram-displays-zimbabwe')} className="hover:text-accent transition-colors">
+                3D Hologram Fan Rentals
+              </a>
+            </li>
+            <li>
+              <a href="/ai-automation-zimbabwe" onClick={(e) => handleRoute(e, '/ai-automation-zimbabwe')} className="hover:text-accent transition-colors">
+                AI WhatsApp Automation
+              </a>
+            </li>
+            <li>
+              <a href="/software-development-zimbabwe" onClick={(e) => handleRoute(e, '/software-development-zimbabwe')} className="hover:text-accent transition-colors">
+                Custom Software Development
+              </a>
+            </li>
+            <li>
+              <a href="/smartboards-av-zimbabwe" onClick={(e) => handleRoute(e, '/smartboards-av-zimbabwe')} className="hover:text-accent transition-colors">
+                4K Smartboards &amp; Boardroom AV
+              </a>
+            </li>
+          </ul>
         </div>
+
+        {/* Quick Links */}
+        <div>
+          <h4 className="font-heading font-bold text-sm text-textPrimary uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul className="space-y-2.5 text-sm text-muted">
+            <li><a href="/#builder" className="hover:text-accent transition-colors">PC Builder &amp; Instant Quote</a></li>
+            <li><a href="/#packages" className="hover:text-accent transition-colors">Packages &amp; Pricing</a></li>
+            <li><a href="/#challenge" className="hover:text-accent transition-colors">Downtime ROI Calculator</a></li>
+            <li><a href="/#contact" className="hover:text-accent transition-colors">Request Formal Quote</a></li>
+          </ul>
+        </div>
+
+        {/* Direct Contact */}
+        <div>
+          <h4 className="font-heading font-bold text-sm text-textPrimary uppercase tracking-wider mb-4">Harare Sales Desk</h4>
+          <div className="space-y-3">
+            <a
+              href={buildWhatsAppUrl("Hi eTechZim! I'd like to discuss a project.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'footer' })}
+              className="inline-flex items-center gap-2 text-sm text-[#25d366] font-semibold hover:underline"
+            >
+              <MessageCircle size={16} /> +263 77 325 7425 (WhatsApp)
+            </a>
+            <div>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors">
+                <Mail size={16} /> {CONTACT_EMAIL}
+              </a>
+            </div>
+            <p className="text-xs text-muted/80">Harare, Zimbabwe &bull; Serving Nationwide &amp; SADC</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto pt-6 border-t border-borderLine/60 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted/70">
+        <div>© {new Date().getFullYear()} eTechZim PVT LTD. All rights reserved.</div>
+        <div>Pineapple Crown&trade; All-in-One Series &bull; Engineered for Zimbabwe</div>
       </div>
     </footer>
   );

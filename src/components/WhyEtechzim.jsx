@@ -1,40 +1,50 @@
-
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Check, Zap, ShieldCheck, TrendingUp, Handshake, Layers } from 'lucide-react';
+
+const PILLARS = [
+  { icon: Zap, title: 'Fast deployment', text: 'Rapid go-to-market execution with local Harare engineers.' },
+  { icon: ShieldCheck, title: 'Secure by design', text: 'Enterprise security, backup, and reliability standards.' },
+  { icon: TrendingUp, title: 'Scalable solutions', text: 'Architecture that grows smoothly with your business.' },
+  { icon: Handshake, title: 'Partnership model', text: 'Always On, Always There — long-term SLA accountability.' },
+];
 
 const WhyEtechzim = () => {
   return (
-    <section id="why" className="py-24 px-6 relative max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 item-center">
-        
+    <section id="why" className="py-24 lg:py-28 px-6 lg:px-8 relative max-w-7xl mx-auto border-t border-borderLine">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
         {/* Left Column */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
           className="flex flex-col justify-center"
         >
-          <h2 className="text-4xl md:text-5xl font-heading font-extrabold mb-6">Your Partner in Digital Transformation</h2>
-          
-          <div className="mb-8 p-6 bg-accent/5 border-l-4 border-accent rounded-r-xl">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-accent mb-2">Our Vision</h3>
-            <p className="text-xl font-heading italic text-textPrimary leading-snug">
-              "To be the leading technology partner for businesses, driving profitability through cutting-edge solutions."
+          <p className="text-accent font-semibold tracking-[0.16em] uppercase text-xs mb-3">Why eTechZim</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-6 text-textPrimary">
+            Your Partner in Digital Transformation
+          </h2>
+
+          <div className="mb-8 p-6 bg-bg2 border-l-2 border-accent rounded-r-2xl">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Our Vision</h3>
+            <p className="text-lg font-heading text-textPrimary leading-snug">
+              &ldquo;To be the leading technology partner for businesses, driving profitability through cutting-edge solutions.&rdquo;
             </p>
           </div>
-          
-          <p className="text-muted text-lg mb-10 leading-relaxed">
-            At eTechZim, we bridge the gap between complex technology and business success. 
-            Our team works collaboratively to ensure that every solution we deliver is not only 
-            technically robust but strategically designed to drive ROI and growth. 
-            We are more than a service provider; we are your dedicated technology partners.
+
+          <p className="text-muted text-base sm:text-lg mb-9 leading-relaxed">
+            At eTechZim, we bridge the gap between complex technology and measurable business outcomes. Every software platform, hardware fleet, and network we deploy is backed by responsive local engineering.
           </p>
-          
-          <ul className="space-y-6">
-            {["Harare-based, nationally deployed", "End-to-end ownership", "Built for our environment", "Multi-sector experience"].map((item, i) => (
-              <li key={i} className="flex items-center gap-4 text-lg">
-                <div className="flex-shrink-0 w-8 h-8 rounded-md bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
-                  <Check size={18} strokeWidth={3} />
+
+          <ul className="space-y-4">
+            {[
+              'Harare-based, nationally & SADC deployed',
+              'End-to-end delivery & local warranty ownership',
+              'Engineered for real African business conditions',
+              'Cross-sector experience: finance, retail, schools & logistics',
+            ].map((item, i) => (
+              <li key={i} className="flex items-center gap-3.5 text-sm sm:text-base text-textPrimary">
+                <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
+                  <Check size={15} strokeWidth={2.5} />
                 </div>
                 <span>{item}</span>
               </li>
@@ -42,35 +52,41 @@ const WhyEtechzim = () => {
           </ul>
         </motion.div>
 
-        {/* Right Column Grid */}
-        <motion.div 
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+        {/* Right Column Grid — Clean Lucide Vector Icons */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-5"
         >
-          {[
-            { icon: "⚡", title: "Fast deployment", text: "Rapid go-to-market execution." },
-            { icon: "🔒", title: "Secure by design", text: "Enterprise security standards." },
-            { icon: "📈", title: "Scalable solutions", text: "Grows with your business." },
-            { icon: "🤝", title: "Partnership model", text: "We work with you, not just for you." }
-          ].map((block, i) => (
-            <div key={i} className="bg-bg2 border border-borderLine p-6 rounded-xl flex flex-col gap-3 hover:border-accent/40 transition-colors">
-              <span className="text-2xl">{block.icon}</span>
-              <h4 className="font-heading font-bold">{block.title}</h4>
-              <p className="text-sm text-muted">{block.text}</p>
+          {PILLARS.map((block) => {
+            const Icon = block.icon;
+            return (
+              <div
+                key={block.title}
+                className="bg-bg2 border border-borderLine p-6 rounded-2xl flex flex-col gap-3.5 hover:border-slate-500/70 transition-colors"
+              >
+                <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 text-accent flex items-center justify-center">
+                  <Icon size={20} strokeWidth={1.8} />
+                </div>
+                <h4 className="font-heading font-bold text-base text-textPrimary">{block.title}</h4>
+                <p className="text-sm text-muted leading-relaxed">{block.text}</p>
+              </div>
+            );
+          })}
+
+          <div className="col-span-1 sm:col-span-2 bg-bg2 border border-accent/30 p-7 rounded-2xl flex flex-col sm:flex-row items-start gap-5">
+            <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/25 text-accent flex items-center justify-center flex-shrink-0">
+              <Layers size={22} strokeWidth={1.8} />
             </div>
-          ))}
-          
-          <div className="col-span-1 sm:col-span-2 bg-accent/5 border border-accent/30 p-6 sm:p-8 rounded-xl flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
-            <span className="text-4xl">🚀</span>
             <div>
-              <h4 className="font-heading font-bold text-xl text-accent mb-1">Enterprise-Grade Innovation</h4>
-              <p className="text-muted text-sm sm:text-base">Solutions architected to thrive in diverse and challenging operating environments, driving global business profitability through resilient technology.</p>
+              <h4 className="font-heading font-bold text-lg text-textPrimary mb-1.5">Enterprise-Grade Innovation</h4>
+              <p className="text-muted text-sm leading-relaxed">
+                From bespoke ClicknPay-integrated software to Pineapple Crown desktop fleets and 3D holographic displays—architected for resilience and measurable business profitability.
+              </p>
             </div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );
