@@ -141,13 +141,13 @@ const Contact = () => {
         <span className="text-accent font-bold tracking-wider uppercase text-sm mb-3 block">GET A QUOTE</span>
         <h2 className="text-4xl md:text-5xl font-heading font-extrabold mb-4">Let&apos;s Turn Your Tech Into Profit</h2>
         <p className="text-muted text-lg max-w-2xl">
-          Request a formal USD quotation, book a 3D hologram demo, or message our Harare engineering desk directly on WhatsApp for a reply in under 15 minutes during business hours.
+          Request a formal USD quotation, book a 3D hologram demo, or message our engineering &amp; sales desk directly on WhatsApp for a reply in under 15 minutes during business hours.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-16">
         {/* LEFT - Streamlined Lead Capture Form */}
-        <div className="relative bg-bg3 border border-borderLine rounded-2xl overflow-hidden shadow-xl">
+        <div className="relative bg-white dark:bg-bg3 border border-borderLine rounded-2xl overflow-hidden shadow-sm dark:shadow-xl">
           <div className="absolute top-0 left-0 w-full h-[2px] bg-accent-gradient"></div>
 
           <div className="p-6 sm:p-10 min-h-[540px] flex flex-col justify-center">
@@ -158,7 +158,7 @@ const Contact = () => {
                 </div>
                 <h3 className="text-3xl font-heading font-bold mb-3">Enquiry Received!</h3>
                 <p className="text-base text-muted mb-8 max-w-md mx-auto">
-                  Thank you, <span className="text-textPrimary font-semibold">{formData.fullName}</span>. Our Harare team has received your request and will respond shortly. Want an even faster answer?
+                  Thank you, <span className="text-textPrimary font-semibold">{formData.fullName}</span>. Our engineering &amp; sales team has received your request and will respond shortly. Want an even faster answer?
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
@@ -200,7 +200,7 @@ const Contact = () => {
                       placeholder="e.g. Tatenda Moyo"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className={`w-full bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+                      className={`w-full bg-bg dark:bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                         errors.fullName ? 'border-red-500/60' : 'border-borderLine'
                       }`}
                     />
@@ -213,7 +213,7 @@ const Contact = () => {
                       placeholder="Optional"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                      className="w-full bg-bg dark:bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50"
                     />
                   </div>
                 </div>
@@ -227,7 +227,7 @@ const Contact = () => {
                       placeholder="+263 77 XXX XXXX"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className={`w-full bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+                      className={`w-full bg-bg dark:bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                         errors.contact ? 'border-red-500/60' : 'border-borderLine'
                       }`}
                     />
@@ -239,7 +239,7 @@ const Contact = () => {
                       placeholder="you@company.co.zw"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={`w-full bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+                      className={`w-full bg-bg dark:bg-[#0a0c14] border rounded-lg px-4 py-3 placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                         errors.email || errors.contact ? 'border-red-500/60' : 'border-borderLine'
                       }`}
                     />
@@ -255,7 +255,7 @@ const Contact = () => {
                   <select
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className={`w-full bg-[#0a0c14] border rounded-lg px-4 py-3 text-textPrimary focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+                    className={`w-full bg-bg dark:bg-[#0a0c14] border rounded-lg px-4 py-3 text-textPrimary focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                       errors.service ? 'border-red-500/60' : 'border-borderLine'
                     }`}
                   >
@@ -281,7 +281,7 @@ const Contact = () => {
                         className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                           formData.budget === budget
                             ? 'bg-accent/15 border-accent text-accent'
-                            : 'bg-[#0a0c14] border-borderLine text-muted hover:border-accent/40'
+                            : 'bg-bg dark:bg-[#0a0c14] border-borderLine text-muted hover:border-accent/40'
                         }`}
                       >
                         {budget}
@@ -298,7 +298,7 @@ const Contact = () => {
                     rows="4"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 min-h-[110px] resize-y placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                    className="w-full bg-bg dark:bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 min-h-[110px] resize-y placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                 </div>
 
@@ -308,21 +308,21 @@ const Contact = () => {
                   </p>
                 )}
 
-                {/* Dual Action Buttons: Clean Primary + Calm Secondary */}
+                {/* Dual Action Buttons: Unified Pill Primary + Calm Secondary */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-accent text-slate-950 font-semibold py-3.5 rounded-xl hover:brightness-110 transition-all text-sm sm:text-base flex justify-center items-center disabled:opacity-70"
+                    className="w-full bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-semibold py-3.5 rounded-full transition-all text-sm sm:text-base flex justify-center items-center disabled:opacity-70"
                   >
                     {isSubmitting ? 'Sending...' : 'Request Formal Quote →'}
                   </button>
                   <button
                     type="button"
                     onClick={handleWhatsAppDirect}
-                    className="w-full bg-bg2 border border-borderLine hover:border-slate-500 text-textPrimary font-medium py-3.5 rounded-xl transition-all text-sm sm:text-base flex justify-center items-center gap-2"
+                    className="w-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 dark:bg-white/[0.05] dark:border-white/15 dark:hover:bg-white/[0.1] dark:text-white font-medium py-3.5 rounded-full transition-all text-sm sm:text-base flex justify-center items-center gap-2"
                   >
-                    <MessageCircle size={17} className="text-emerald-400" /> Send via WhatsApp
+                    <MessageCircle size={17} className="text-emerald-600 dark:text-emerald-400" /> Send via WhatsApp
                   </button>
                 </div>
               </form>
@@ -330,58 +330,58 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* RIGHT - Direct Sales Channels & Trust Signals */}
-        <div className="flex flex-col gap-5">
-          <div className="bg-bg2 border border-borderLine p-6 rounded-2xl">
-            <p className="text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+        {/* RIGHT - Single Unified Sales & Trust Panel */}
+        <div className="bg-bg2 border border-slate-200 dark:border-white/[0.08] rounded-2xl divide-y divide-slate-200 dark:divide-white/[0.08] self-start overflow-hidden shadow-sm dark:shadow-none">
+          <div className="p-6 sm:p-7">
+            <p className="text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
               Fastest Conversion Channel
             </p>
-            <h4 className="font-heading font-bold text-xl text-textPrimary mb-2">Direct Harare Sales Desk</h4>
+            <h4 className="font-heading font-bold text-xl text-textPrimary mb-2">Direct Sales &amp; Engineering Desk</h4>
             <p className="text-sm text-muted mb-5 leading-relaxed">
               Need pricing today, bulk corporate stock check, or urgent hologram event availability? Message an engineer directly.
             </p>
             <a
-              href={buildWhatsAppUrl("Hi eTechZim, I'd like to speak with your Harare sales desk.")}
+              href={buildWhatsAppUrl("Hi eTechZim, I'd like to speak with your sales and engineering desk.")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_click', { source: 'contact_card' })}
-              className="w-full inline-flex items-center justify-center gap-2 bg-bg3 border border-borderLine hover:border-emerald-500/60 text-textPrimary font-semibold py-3 px-4 rounded-xl transition-all text-sm"
+              className="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-white/[0.05] dark:border-white/15 hover:border-emerald-500/60 dark:hover:bg-white/[0.08] text-textPrimary font-semibold py-3 px-4 rounded-full transition-all text-sm"
             >
-              <MessageCircle size={17} className="text-emerald-400" /> Chat on WhatsApp (+263 77 325 7425)
+              <MessageCircle size={17} className="text-emerald-600 dark:text-emerald-400" /> Chat on WhatsApp (+263 77 325 7425)
             </a>
           </div>
 
-          <div className="bg-bg2 border border-borderLine p-5 rounded-xl flex items-start gap-4">
-            <MapPin className="text-accent flex-shrink-0 mt-1" size={22} />
+          <div className="p-5 sm:px-7 flex items-start gap-4">
+            <MapPin className="text-accent flex-shrink-0 mt-0.5" size={20} />
             <div>
-              <h5 className="font-bold text-textPrimary mb-1">Location &amp; Coverage</h5>
-              <p className="text-sm text-muted">Harare, Zimbabwe — Nationwide delivery &amp; SADC corporate deployments</p>
+              <h5 className="font-semibold text-sm text-textPrimary mb-0.5">Global Reach &amp; Delivery</h5>
+              <p className="text-sm text-muted">Serving enterprise clients worldwide &bull; Headquartered in Zimbabwe</p>
             </div>
           </div>
 
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=eTechZim%20Project%20Enquiry`}
-            className="bg-bg2 border border-borderLine hover:border-accent/50 p-5 rounded-xl flex items-start gap-4 transition-colors"
+            className="p-5 sm:px-7 flex items-start gap-4 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors"
           >
-            <Mail className="text-accent flex-shrink-0 mt-1" size={22} />
+            <Mail className="text-accent flex-shrink-0 mt-0.5" size={20} />
             <div>
-              <h5 className="font-bold text-textPrimary mb-1">Procurement &amp; Email Desk</h5>
+              <h5 className="font-semibold text-sm text-textPrimary mb-0.5">Procurement &amp; Email Desk</h5>
               <p className="text-sm text-accent hover:underline">{CONTACT_EMAIL}</p>
             </div>
           </a>
 
-          <div className="bg-bg2 border border-borderLine p-5 rounded-xl flex items-start gap-4">
-            <Clock className="text-accent flex-shrink-0 mt-1" size={22} />
+          <div className="p-5 sm:px-7 flex items-start gap-4">
+            <Clock className="text-accent flex-shrink-0 mt-0.5" size={20} />
             <div>
-              <h5 className="font-bold text-textPrimary mb-1">Response SLA</h5>
+              <h5 className="font-semibold text-sm text-textPrimary mb-0.5">Response SLA</h5>
               <p className="text-sm text-muted">
                 WhatsApp: <span className="text-accent font-semibold">&lt; 15 mins</span> (Mon–Fri) &bull; Formal Email Quotes: <span className="text-textPrimary">Same business day</span>
               </p>
             </div>
           </div>
 
-          <div className="bg-bg2 border border-borderLine p-5 rounded-xl">
-            <h5 className="font-bold text-textPrimary text-sm mb-2">Accepted Payment Methods</h5>
+          <div className="p-5 sm:px-7">
+            <h5 className="font-semibold text-sm text-textPrimary mb-1.5">Accepted Payment Methods</h5>
             <p className="text-xs text-muted leading-relaxed">
               ClicknPay &bull; USD Cash &bull; Nostro Bank Transfer &bull; EcoCash USD &bull; InnBucks &bull; Corporate Purchase Orders (approved B2B &amp; school accounts).
             </p>

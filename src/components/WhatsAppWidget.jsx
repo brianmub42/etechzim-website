@@ -4,11 +4,11 @@ import { MessageCircle, Send, X } from 'lucide-react';
 import { WHATSAPP_NUMBER, buildWhatsAppUrl, trackEvent } from '../utils/leadHelpers';
 
 const SYSTEM_PROMPT = `
-You are the official eTechZim AI Sales & Support Assistant, representing eTechZim PVT LTD in Harare, Zimbabwe.
-Your goal is to answer visitors' questions accurately and guide qualified buyers to request a quote or chat with our Harare sales desk on WhatsApp.
+You are the official eTechZim AI Sales & Support Assistant, representing eTechZim PVT LTD—a global technology and software engineering partner headquartered in Zimbabwe.
+Your goal is to answer visitors' questions accurately and guide qualified buyers to request a quote or chat with our sales & engineering desk on WhatsApp.
 
 === eTechZim Knowledge Base ===
-- Company: eTechZim PVT LTD (Harare, Zimbabwe — serving nationwide & SADC)
+- Company: eTechZim PVT LTD (Global technology partner, headquartered in Zimbabwe)
 - Contact: Email info@etechzim.co.zw | WhatsApp/Phone +263 77 325 7425
 - Response SLA: Under 15 minutes on WhatsApp (Mon–Fri); same business day for formal email quotes.
 - Core Offerings & Pricing (USD):
@@ -16,7 +16,7 @@ Your goal is to answer visitors' questions accurately and guide qualified buyers
      - Starts at $580 USD (base: Office & Admin, Intel Core i3, 8GB RAM, 256GB NVMe SSD, 21.5" Full HD).
      - Upgrades: Processor (i5 +$80, i7 +$180, i9 +$320), RAM (16GB +$60, 32GB +$130, 64GB +$250), Storage (512GB +$40, 1TB +$90, 2TB +$170), Display (24" +$50, 27" +$110, 32" 4K +$200).
      - Add-ons: Extended 24-Month Local Warranty (+$45), Wi-Fi 6 (+$20), Dedicated GPU (+$85), HD Webcam (+$20), Wireless KB+Mouse (+$25), Windows 11 Pro (+$35).
-     - Corporate Bulk Discounts: 5+ units (5% off), 10+ units (10% off), 20+ units (15% off). 12-month local Harare warranty.
+     - Corporate Bulk Discounts: 5+ units (5% off), 10+ units (10% off), 20+ units (15% off). 12-month hardware warranty.
   2. 3D Hologram Fan Displays (Buy or Event Hire):
      - Pricing is custom-quoted based on display size, number of units, event duration, location, and 3D animation requirements. Available as Weekend Activation, Expo/ZITF Booth Pro, or Monthly Retail Lease. Custom 3D animation included.
   3. Managed IT & Zero-Downtime Network Retainers:
@@ -42,7 +42,7 @@ const WhatsAppWidget = () => {
   const [messages, setMessages] = useState([
     {
       id: 'msg-1',
-      text: 'Welcome to eTechZim Harare — Always On, Always There.',
+      text: 'Welcome to eTechZim — Always On, Always There.',
       sender: 'bot',
       time: getFormattedTime(),
     },
@@ -141,7 +141,7 @@ const WhatsAppWidget = () => {
       {
         keywords: ['pineapple', 'pc', 'computer', 'builder', 'desktop', 'all-in-one', 'aio', 'hardware'],
         response:
-          'Our Pineapple Crown All-in-One PCs start at $580 USD (Core i3, 8GB RAM, 256GB NVMe SSD, 21.5" FHD) — sleek, space-saving, and energy-efficient with 12-month local Harare warranty. Bulk discounts: 5% off (5+), 10% off (10+), 15% off (20+). Want a formal quote? [WHATSAPP_REFERRAL]',
+          'Our Pineapple Crown All-in-One PCs start at $580 USD (Core i3, 8GB RAM, 256GB NVMe SSD, 21.5" FHD) — sleek, space-saving, and energy-efficient with a 12-month hardware warranty. Bulk discounts: 5% off (5+), 10% off (10+), 15% off (20+). Want a formal quote? [WHATSAPP_REFERRAL]',
       },
       {
         keywords: ['hologram', 'holographic', '3d', 'display', 'fan', 'expo', 'zitf', 'event', 'rent', 'hire'],
@@ -166,12 +166,12 @@ const WhatsAppWidget = () => {
       {
         keywords: ['price', 'pricing', 'cost', 'quote', 'discount', 'bulk', 'buy', 'order'],
         response:
-          'Pineapple Crown PCs start at $580, Managed IT from $199/mo, AI WhatsApp Bots from $350 setup + $99/mo, and 3D Hologram Hiring is custom-quoted per event & setup. Connect with our Harare sales desk for an instant formal USD quote: [WHATSAPP_REFERRAL]',
+          'Pineapple Crown PCs start at $580, Managed IT from $199/mo, AI WhatsApp Bots from $350 setup + $99/mo, and 3D Hologram Hiring is custom-quoted per event & setup. Connect with our sales desk for an instant formal USD quote: [WHATSAPP_REFERRAL]',
       },
       {
         keywords: ['contact', 'email', 'phone', 'location', 'harare', 'where'],
         response:
-          'We are based in Harare, Zimbabwe and deploy nationwide & across SADC. Email: info@etechzim.co.zw | WhatsApp: +263 77 325 7425. [WHATSAPP_REFERRAL]',
+          'eTechZim serves enterprise clients worldwide (headquartered in Zimbabwe). Email: info@etechzim.co.zw | WhatsApp: +263 77 325 7425. [WHATSAPP_REFERRAL]',
       },
     ];
 
@@ -194,7 +194,7 @@ const WhatsAppWidget = () => {
     }
 
     return {
-      text: 'Our Harare engineering & sales team can give you an exact answer and USD quote on WhatsApp right now (typically under 15 mins):',
+      text: 'Our engineering & sales team can give you an exact answer and USD quote on WhatsApp right now (typically under 15 mins):',
       showWhatsapp: true,
     };
   };
@@ -272,7 +272,7 @@ const WhatsAppWidget = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-textPrimary font-heading">eTechZim Sales Assistant</h4>
-                  <p className="text-[11px] text-emerald-400">Replies instantly &bull; Harare Desk</p>
+                  <p className="text-[11px] text-emerald-400">Replies instantly &bull; Sales Desk</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">

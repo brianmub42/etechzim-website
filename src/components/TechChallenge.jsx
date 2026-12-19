@@ -6,7 +6,7 @@ import { buildWhatsAppUrl, trackEvent } from '../utils/leadHelpers';
 
 const QUESTIONS = {
   0: {
-    q: "You're running a business in Zimbabwe. What's costing you the most money right now?",
+    q: "What's costing your business the most time or revenue right now?",
     options: [
       { id: 'A', text: 'Slow, outdated office computers are costing our team hours', next: 1 },
       { id: 'B', text: 'Unreliable internet & Wi-Fi stalls our team / POS', next: 2 },
@@ -20,7 +20,7 @@ const QUESTIONS = {
       { id: 'q1a', text: 'Slow boot times, freezes & lagging software', next: 'resA' },
       { id: 'q1b', text: 'Bulky towers, messy cables & cluttered desks', next: 'resA' },
       { id: 'q1c', text: 'High electricity draw on our solar / inverter setup', next: 'resA' },
-      { id: 'q1d', text: 'Imported PCs with no local Harare warranty or parts', next: 'resA' },
+      { id: 'q1d', text: 'Imported PCs with poor reliability or no real warranty support', next: 'resA' },
     ],
   },
   2: {
@@ -45,7 +45,7 @@ const QUESTIONS = {
     q: 'Where do you want to stop customers in their tracks?',
     options: [
       { id: 'q4a', text: 'A high-impact new product launch', next: 'resD' },
-      { id: 'q4b', text: 'Standing out at ZITF or Harare Agricultural Show', next: 'resD' },
+      { id: 'q4b', text: 'Standing out at trade expos, launches, or flagship retail', next: 'resD' },
       { id: 'q4c', text: 'Upgrading a mall or retail storefront window', next: 'resD' },
       { id: 'q4d', text: 'An executive corporate conference or gala', next: 'resD' },
     ],
@@ -58,7 +58,7 @@ const RESULTS = {
     service: 'Pineapple Crown All-in-One PCs',
     budget: '$2,000–$10,000',
     title: 'Pineapple Crown Custom All-in-One Desktop PCs',
-    desc: 'Upgrade your team to sleek, energy-efficient All-in-One desktops with NVMe SSD speed, clean cable-free desks, 12-month local Harare warranty, and up to 15% off for corporate fleets — starting from $580 USD.',
+    desc: 'Upgrade your team to sleek, energy-efficient All-in-One desktops with NVMe SSD speed, clean cable-free desks, 12-month hardware warranty, and up to 15% off for corporate fleets — starting from $580 USD.',
     estUnitCost: 580,
     hourlyCostDefault: 12,
     hoursLostDefault: 4,
@@ -69,7 +69,7 @@ const RESULTS = {
     service: 'Managed Network & Internet Retainer',
     budget: 'Monthly Retainer / Discuss',
     title: 'Zero-Downtime Managed Network (Fiber + Starlink Failover)',
-    desc: 'We architect automatic multi-ISP failover, enterprise Wi-Fi 6, and segmented POS/Office VLANs backed by a 4-hour Harare on-site SLA—starting at $199/mo.',
+    desc: 'We architect automatic multi-ISP failover, enterprise Wi-Fi 6, and segmented POS/Office VLANs backed by a 4-hour rapid response SLA—starting at $199/mo.',
     estUnitCost: 499,
     hourlyCostDefault: 14,
     hoursLostDefault: 4,

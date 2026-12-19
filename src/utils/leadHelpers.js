@@ -232,7 +232,7 @@ export function openPrintableQuote({
         <img src="${window.location.origin}/logo.png" alt="eTechZim PVT LTD" style="height:34px;margin-bottom:8px;display:block;" />
         <span class="badge">Proforma Quotation</span>
         <h1>eTechZim PVT LTD</h1>
-        <p>Harare, Zimbabwe &bull; Always On, Always There</p>
+        <p>Global Technology Partner &bull; Always On, Always There</p>
         <p>Email: ${CONTACT_EMAIL} &bull; WhatsApp: +263 77 325 7425</p>
       </div>
       <div class="meta">
@@ -255,7 +255,7 @@ export function openPrintableQuote({
         <h4>Solution Summary</h4>
         <p><strong>${title}</strong></p>
         <p>Quantity: ${quantity} unit${quantity > 1 ? 's' : ''}</p>
-        <p>Warranty: 12-Month Local Hardware Warranty</p>
+        <p>Warranty: 12-Month Hardware Warranty</p>
       </div>
     </div>
 
@@ -288,7 +288,7 @@ export function openPrintableQuote({
       <strong>Terms &amp; Next Steps:</strong><br/>
       1. This is an instant formal estimate valid for 14 days. Final VAT/tax invoice will be issued upon order confirmation.<br/>
       2. Accepted payment methods: ClicknPay, USD Cash, Nostro Bank Transfer, EcoCash USD, InnBucks, and Corporate Purchase Orders (approved accounts).<br/>
-      3. Standard build &amp; delivery lead time: 5–10 business days in Harare (nationwide &amp; SADC delivery available).<br/>
+      3. Standard build &amp; delivery lead time: 5–10 business days (regional &amp; international delivery available).<br/>
       ${notes ? `4. Notes: ${notes}<br/>` : ''}
       To lock in pricing or request a formal VAT invoice, reply on WhatsApp (+263 77 325 7425) with Quote Ref <strong>${quoteRef}</strong>.
     </div>
@@ -338,23 +338,23 @@ export function openCompanyProfile() {
         <img src="${window.location.origin}/logo.png" alt="eTechZim PVT LTD" style="height:30px;display:block;" />
       </div>
       <h1>eTechZim PVT LTD</h1>
-      <p>Leading Technology Partner &bull; Always On, Always There &bull; Harare, Zimbabwe &amp; SADC</p>
+      <p>Global Technology Partner &bull; Always On, Always There</p>
     </div>
 
     <h2>About Us</h2>
     <p style="font-size:13.5px;color:#334155;">
-      eTechZim PVT LTD is a Harare-based enterprise technology &amp; software partner engineered to drive measurable business profitability across Zimbabwe and SADC. We deliver bespoke software development (including ClicknPay integrations), the <strong>Pineapple Crown All-in-One Desktop PC</strong> series, 3D Hologram Fan Displays, AI &amp; WhatsApp Business Automation, Interactive Smartboards, and Zero-Downtime Network Infrastructure.
+      eTechZim PVT LTD is a global enterprise technology &amp; software partner (headquartered in Zimbabwe) engineered to drive measurable business profitability worldwide. We deliver bespoke software development (including ClicknPay integrations), the <strong>Pineapple Crown All-in-One Desktop PC</strong> series, 3D Hologram Fan Displays, AI &amp; WhatsApp Business Automation, Interactive Smartboards, and Zero-Downtime Network Infrastructure.
     </p>
 
     <h2>Core Solutions &amp; Verticals</h2>
     <div class="grid">
       <div class="card">
         <h3>Pineapple Crown All-in-One PCs</h3>
-        <p>Sleek, space-saving custom All-in-One desktops starting at $580 USD with Intel i3–i9, 12-month local Harare warranty, and corporate bulk pricing.</p>
+        <p>Sleek, space-saving custom All-in-One desktops starting at $580 USD with Intel i3–i9, 12-month hardware warranty, and corporate bulk pricing.</p>
       </div>
       <div class="card">
         <h3>3D Hologram Fan Displays</h3>
-        <p>High-impact floating 3D visuals for ZITF, expos, product launches, and retail storefronts. Available for weekend/event rental or outright purchase with custom 3D animation.</p>
+        <p>High-impact floating 3D visuals for international expos, product launches, and retail storefronts. Available for event rental or outright purchase with custom 3D animation.</p>
       </div>
       <div class="card">
         <h3>AI Services &amp; WhatsApp Automation</h3>
@@ -376,14 +376,14 @@ export function openCompanyProfile() {
 
     <h2>Why Corporates &amp; Schools Choose eTechZim</h2>
     <ul style="font-size:13px;color:#334155;padding-left:20px;">
-      <li><strong>Built for Zimbabwean conditions:</strong> Power-resilient hardware &amp; multi-ISP network redundancy.</li>
-      <li><strong>End-to-end accountability:</strong> Supply, installation, staff training, and 24/7 local Harare support.</li>
+      <li><strong>Resilient engineering:</strong> Power-resilient hardware &amp; multi-ISP network redundancy built for demanding environments.</li>
+      <li><strong>End-to-end accountability:</strong> Supply, installation, staff training, and 24/7 engineering support.</li>
       <li><strong>Flexible B2B commercial terms:</strong> Bulk corporate discounts, rental packages, and monthly SLA retainers.</li>
     </ul>
 
     <h2>Contact &amp; Procurement Desk</h2>
     <p style="font-size:13px;color:#334155;">
-      <strong>Location:</strong> Harare, Zimbabwe (Nationwide &amp; SADC Deployment)<br/>
+      <strong>Reach:</strong> Serving Clients Worldwide (Headquartered in Zimbabwe)<br/>
       <strong>Email:</strong> ${CONTACT_EMAIL}<br/>
       <strong>WhatsApp / Direct Sales:</strong> +263 77 325 7425<br/>
       <strong>Website:</strong> https://etechzim.co.zw

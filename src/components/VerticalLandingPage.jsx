@@ -122,7 +122,7 @@ export const VERTICAL_PAGES = {
       '65", 75", and 86" 4K UHD multi-touch interactive panels (Android + Windows OPS)',
       'Seamless Zoom, Microsoft Teams & Google Meet boardroom camera/mic integration',
       'Professional wall mounting, concealed cabling & mobile heavy-duty stands',
-      'On-site teacher/staff training + local Harare warranty & support',
+      'On-site teacher/staff training + dedicated warranty & support',
     ],
     tiers: [
       { name: 'Classroom Interactive 65"', price: 'Request Quote', detail: '4K touch panel + wall mount + teacher training' },
@@ -141,13 +141,13 @@ export const VERTICAL_PAGES = {
     ],
   },
   '/software-development-zimbabwe': {
-    metaTitle: 'Custom Software Development in Harare, Zimbabwe | eTechZim — Always On, Always There',
+    metaTitle: 'Custom Software Development | eTechZim — Always On, Always There',
     metaDesc:
-      'Bespoke web applications, mobile apps, business portals, and ClicknPay / ERP API integrations engineered by eTechZim PVT LTD in Harare, Zimbabwe.',
+      'Bespoke web applications, mobile apps, business portals, and ClicknPay / ERP API integrations engineered by eTechZim PVT LTD.',
     badge: 'Always On, Always There • Custom Software',
     headline: 'Bespoke Software Engineered for Business Profitability',
     subheadline:
-      'From custom web portals and mobile apps to ERP/POS systems and ClicknPay payment integrations, our Harare software team builds reliable systems tailored to how your business actually operates.',
+      'From custom web portals and mobile apps to ERP/POS systems and ClicknPay payment integrations, our software engineering team builds reliable systems tailored to how your business actually operates.',
     image: '/images/software-dev.jpg',
     serviceKey: 'Software Development',
     defaultBudget: '$2,000–$10,000',
@@ -156,7 +156,7 @@ export const VERTICAL_PAGES = {
       'iOS & Android mobile apps with offline-first resilience for field teams',
       'Seamless ClicknPay, EcoCash, InnBucks, POS & accounting API integrations',
       'Clean UI/UX, enterprise security, and source-code transparency',
-      'Backed by our Always On, Always There Harare maintenance & SLA support',
+      'Backed by our Always On, Always There engineering maintenance & SLA support',
     ],
     tiers: [
       { name: 'Web App & Business Portal', price: 'Custom Quote', detail: 'Client portals, inventory, invoicing & ClicknPay checkout' },
@@ -306,7 +306,7 @@ const VerticalLandingPage = ({ path, onNavigate }) => {
         <div className="flex items-center gap-4">
           <ShieldCheck size={32} className="text-accent flex-shrink-0" />
           <div>
-            <h3 className="text-xl font-heading font-bold text-textPrimary">Ready to deploy in Harare or nationwide?</h3>
+            <h3 className="text-xl font-heading font-bold text-textPrimary">Ready to deploy for your organization?</h3>
             <p className="text-sm text-muted mt-1">Speak directly with an eTechZim engineer and receive a formal USD quote today.</p>
           </div>
         </div>

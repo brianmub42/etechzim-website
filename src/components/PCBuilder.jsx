@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MessageCircle, FileText, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { useLead } from '../context/LeadContext';
 import { PINEAPPLE_CROWN_MODELS } from '../data/pineappleCrownModels';
@@ -57,14 +57,27 @@ const QUANTITY_TIERS = [
 
 const PCBuilder = () => {
   const { prefillQuote, selectedChassis, setSelectedChassis } = useLead();
+  const sectionRef = useRef(null);
+  const [isBuilderInView, setIsBuilderInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsBuilderInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const [config, setConfig] = useState({
     useCase: PC_OPTIONS.useCase[0],
-    processor: PC_OPTIONS.processor[1], // Default to i5 for great business value
-    ram: PC_OPTIONS.ram[1], // 16GB
-    storage: PC_OPTIONS.storage[1], // 512GB
+    processor: PC_OPTIONS.processor[1],
+    ram: PC_OPTIONS.ram[1],
+    storage: PC_OPTIONS.storage[2], // 512GB
     displaySize: PC_OPTIONS.displaySize[1], // 24"
-    addons: [PC_OPTIONS.addons[4]], // Wireless KB+Mouse pre-selected
+    addons: [PC_OPTIONS.addons[4]], // Wireless KB+Mouse
   });
 
   const [quantity, setQuantity] = useState(1);
@@ -137,7 +150,11 @@ const PCBuilder = () => {
 
   const handleSendToWhatsApp = () => {
     trackEvent('whatsapp_click', { source: 'pc_builder', total_price: totalPrice, quantity });
-    window.open(buildWhatsAppUrl(`Hi eTechZim! I configured this PC on your website:\n\n${getBuildSummaryText()}`), '_blank', 'noopener,noreferrer');
+    window.open(
+      buildWhatsAppUrl(`Hi eTechZim! I configured this Pineapple Crown PC on your website:\n\n${getBuildSummaryText()}`),
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   const handleGeneratePdfQuote = async (e) => {
@@ -171,10 +188,9 @@ const PCBuilder = () => {
       subtotal,
       discountAmount,
       totalPrice,
-      notes: hasExtendedWarranty ? 'Includes Extended 24-Month Local Harare Hardware Warranty.' : '',
+      notes: hasExtendedWarranty ? 'Includes Extended 24-Month Hardware Warranty.' : '',
     });
 
-    // Silently log the B2B lead in background
     submitLead({
       name: pdfLead.name.trim(),
       phone: pdfLead.phone.trim(),
@@ -190,286 +206,259 @@ const PCBuilder = () => {
   };
 
   return (
-    <section id="builder" className="pt-24 pb-36 lg:pb-24 px-6 relative max-w-7xl mx-auto border-t border-borderLine">
-      <div className="mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
-          <div className="inline-flex items-center gap-3 mb-4 px-3.5 py-1.5 rounded-full bg-bg2 border border-accent/30">
-            <img
-              src="/images/pineapple-crown-logo-light.png"
-              alt="Pineapple Crown Logo"
-              className="h-7 w-7 object-contain"
-            />
-            <span className="text-accent font-bold tracking-wider uppercase text-xs">
-              PINEAPPLE CROWN SERIES &bull; STARTS AT $580 USD
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-heading font-extrabold mb-4">
-            Build Your Pineapple Crown All-in-One PC
+    <section
+      ref={sectionRef}
+      id="builder"
+      className="bg-transparent text-textPrimary pt-10 pb-32 lg:pb-28 px-6 lg:px-8 relative border-t border-slate-200 dark:border-white/[0.08]"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-accent font-semibold tracking-[0.16em] uppercase text-xs mb-2.5">
+            Custom Studio Configurator
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-extrabold tracking-tight text-slate-950 dark:text-white mb-3">
+            Configure your Pineapple Crown.
           </h2>
-          <p className="text-muted text-lg max-w-2xl">
-            Custom-configured, sleek All-in-One desktop computers engineered for modern offices and schools. Pick corporate bulk quantities for up to 15% off and download an instant formal USD quote.
+          <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+            Tailor chassis, processor, RAM, storage, and fleet quantity—then download an instant formal USD quotation PDF or order on WhatsApp.
           </p>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-12 lg:gap-16">
-        {/* LEFT - Configuration Options */}
-        <div className="flex flex-col gap-9">
-          {/* Chassis Design Picker (Synced with Gallery) */}
-          <div className="bg-bg2 border border-borderLine rounded-2xl p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <h4 className="font-heading font-bold text-lg text-textPrimary">Chassis Design Series</h4>
-              <a href="#designs" className="text-xs font-semibold text-accent hover:underline">
-                View all 13 designs ↑
-              </a>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {PINEAPPLE_CROWN_MODELS.map((m) => {
-                const isSelected = selectedChassis.id === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setSelectedChassis(m)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
-                      isSelected
-                        ? 'bg-accent/15 border-accent text-accent font-semibold'
-                        : 'bg-bg3 border-borderLine text-muted hover:border-slate-500 hover:text-textPrimary'
-                    }`}
-                  >
-                    {m.name}
-                  </button>
-                );
-              })}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* LEFT — Sticky Adaptive Live Preview & Quote Box */}
+          <div id="builder-preview" className="lg:col-span-5 lg:sticky lg:top-24 scroll-mt-24">
+            <div className="bg-white dark:bg-[#0f1523] rounded-[30px] p-6 sm:p-8 shadow-[0_16px_50px_rgba(15,23,42,0.07)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] border border-slate-200 dark:border-white/10">
+              {/* Crisp Light Gallery Frame for Spec-Sheet PNG */}
+              <div className="w-full aspect-[16/10] flex items-center justify-center mb-6 bg-white rounded-2xl p-3 border border-slate-100 dark:border-transparent">
+                <img
+                  src={selectedChassis.image}
+                  alt={`Pineapple Crown ${selectedChassis.name}`}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200 dark:border-white/10">
+                <div>
+                  <h3 className="text-lg font-heading font-bold text-slate-950 dark:text-white">{selectedChassis.name}</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{selectedChassis.finish}</p>
+                </div>
+                {hasExtendedWarranty && (
+                  <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[11px] font-semibold">
+                    <ShieldCheck size={13} /> 24-Mo Warranty
+                  </span>
+                )}
+              </div>
+
+              {/* Clean Spec Summary */}
+              <div className="space-y-2 mb-6 text-sm">
+                {[
+                  { label: 'Processor', value: config.processor.label.split('—')[0].trim() },
+                  { label: 'Memory', value: config.ram.label },
+                  { label: 'Storage', value: config.storage.label },
+                  { label: 'Display', value: config.displaySize.label },
+                ].map((row) => (
+                  <div key={row.label} className="flex justify-between items-center py-1 border-b border-slate-100 dark:border-white/[0.06]">
+                    <span className="text-slate-600 dark:text-slate-400">{row.label}</span>
+                    <span className="font-semibold text-slate-950 dark:text-white">{row.value}</span>
+                  </div>
+                ))}
+                {config.addons.length > 0 && (
+                  <div className="flex justify-between items-start pt-1.5 text-xs">
+                    <span className="text-slate-600 dark:text-slate-400">Add-ons</span>
+                    <span className="text-right font-medium text-slate-950 dark:text-white max-w-[65%]">
+                      {config.addons.map((a) => a.label.split(' (')[0]).join(', ')}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Total Price */}
+              <div className="bg-slate-50 dark:bg-[#070a12]/70 border border-slate-200 dark:border-white/[0.08] rounded-2xl p-5 mb-5 text-center">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                  {quantity > 1 ? `Fleet Total (${quantity} Units)` : 'Estimated Price (USD)'}
+                </p>
+                <div className="flex items-baseline justify-center gap-2">
+                  <span className="text-4xl font-heading font-extrabold text-slate-950 dark:text-white">
+                    ${totalPrice.toLocaleString()}
+                  </span>
+                  {discountPercent > 0 && (
+                    <span className="text-sm text-slate-400 dark:text-slate-500 line-through">${subtotal.toLocaleString()}</span>
+                  )}
+                </div>
+                {discountPercent > 0 && (
+                  <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+                    ${Math.round(totalPrice / quantity).toLocaleString()} / unit ({discountPercent}% fleet savings)
+                  </p>
+                )}
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">12-Month Hardware Warranty Included</p>
+              </div>
+
+              {/* Unified Pill Action Stack */}
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowPdfModal(true)}
+                  className="w-full flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-200 dark:text-slate-950 font-semibold py-3.5 rounded-full text-sm transition-colors"
+                >
+                  <FileText size={16} /> Download Formal PDF Quote
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendToWhatsApp}
+                  className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:border-white/15 dark:text-white font-semibold py-3.5 rounded-full text-sm transition-colors"
+                >
+                  <MessageCircle size={16} className="text-emerald-600 dark:text-emerald-400" /> Order / Quote on WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendToContact}
+                  className="w-full flex items-center justify-center gap-1.5 text-accent hover:underline font-medium py-2 text-xs"
+                >
+                  Email Corporate Proposal <ArrowRight size={13} />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Bulk Quantity Tier Selector */}
-          <div className="bg-bg2 border border-accent/25 rounded-2xl p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h4 className="font-heading font-bold text-lg text-textPrimary">Quantity &amp; Corporate Bulk Discount</h4>
-              {discountPercent > 0 && (
-                <span className="text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">
-                  Saving ${discountAmount.toLocaleString()} ({discountPercent}% off)
-                </span>
-              )}
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-              {QUANTITY_TIERS.map((tier) => {
-                const isSelected = quantity === tier.qty;
-                return (
-                  <button
-                    key={tier.qty}
-                    type="button"
-                    onClick={() => setQuantity(tier.qty)}
-                    className={`p-3 rounded-xl border text-left transition-all ${
-                      isSelected
-                        ? 'bg-accent/15 border-accent text-accent shadow-[0_0_15px_rgba(0,212,255,0.15)]'
-                        : 'bg-bg3 border-borderLine text-muted hover:border-accent/40 hover:text-textPrimary'
-                    }`}
-                  >
-                    <div className="font-bold text-sm">{tier.label}</div>
-                    <div className="text-[11px] opacity-80">{tier.badge || 'Standard'}</div>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-3 text-xs text-muted">
-              <span>Custom quantity:</span>
-              <input
-                type="number"
-                min="1"
-                max="500"
-                value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                className="w-20 bg-bg border border-borderLine rounded-lg px-3 py-1.5 text-textPrimary font-bold text-center focus:outline-none focus:border-accent"
-              />
-              <span>(5+ units: 5% off &bull; 10+: 10% off &bull; 20+: 15% off)</span>
-            </div>
-          </div>
-
-          {/* Steps 1 to 5 */}
-          {[
-            { key: 'useCase', title: 'Step 01 — Use Case', options: PC_OPTIONS.useCase },
-            { key: 'processor', title: 'Step 02 — Processor', options: PC_OPTIONS.processor },
-            { key: 'ram', title: 'Step 03 — Memory (RAM)', options: PC_OPTIONS.ram },
-            { key: 'storage', title: 'Step 04 — SSD Storage', options: PC_OPTIONS.storage },
-            { key: 'displaySize', title: 'Step 05 — Display Size', options: PC_OPTIONS.displaySize },
-          ].map((step, idx) => (
-            <div key={idx}>
-              <h4 className="font-heading font-semibold text-lg mb-3.5 text-textPrimary">{step.title}</h4>
-              <div className="flex flex-wrap gap-2.5">
-                {step.options.map((opt) => {
-                  const isSelected = config[step.key].id === opt.id;
+          {/* RIGHT — Adaptive Option Selectors */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Chassis Picker */}
+            <div className="bg-white dark:bg-[#0f1523] rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <h4 className="font-heading font-bold text-base text-slate-950 dark:text-white">01. Chassis Design</h4>
+                <a href="#designs" className="text-xs font-semibold text-accent hover:underline">
+                  Inspect designs ↑
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {PINEAPPLE_CROWN_MODELS.map((m) => {
+                  const isSelected = selectedChassis.id === m.id;
                   return (
                     <button
-                      key={opt.id}
+                      key={m.id}
                       type="button"
-                      onClick={() => handleSelect(step.key, opt)}
-                      className={`px-4 py-2.5 rounded-full text-sm font-medium border transition-all ${
+                      onClick={() => setSelectedChassis(m)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all ${
                         isSelected
-                          ? 'bg-accent/15 border-accent text-accent shadow-[0_0_15px_rgba(0,212,255,0.15)]'
-                          : 'bg-bg2 border-borderLine text-muted hover:border-accent/50 hover:text-textPrimary'
+                          ? 'bg-slate-950 border-slate-950 text-white dark:bg-white dark:border-white dark:text-slate-950 font-semibold'
+                          : 'bg-slate-100 border-slate-200 text-slate-700 hover:border-slate-300 dark:bg-[#070a12]/60 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white'
                       }`}
                     >
-                      {opt.label}{' '}
-                      <span className="opacity-70 ml-1">{opt.price === 0 ? '(Included)' : `(+$${opt.price})`}</span>
+                      {m.name}
                     </button>
                   );
                 })}
               </div>
             </div>
-          ))}
 
-          {/* Step 6 - Add-ons */}
-          <div>
-            <h4 className="font-heading font-semibold text-lg mb-3.5 text-textPrimary">Step 06 — Accessories &amp; Add-ons</h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {PC_OPTIONS.addons.map((addon) => {
-                const isSelected = config.addons.some((a) => a.id === addon.id);
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
-                      isSelected ? 'bg-accent/10 border-accent' : 'bg-bg2 border-borderLine hover:border-accent/40'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      className="w-5 h-5 rounded border-borderLine text-accent focus:ring-accent accent-accent"
-                      checked={isSelected}
-                      onChange={() => handleAddonToggle(addon)}
-                    />
-                    <div className="flex flex-col flex-grow">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={`font-medium text-sm ${isSelected ? 'text-accent' : 'text-textPrimary'}`}>
-                          {addon.label}
-                        </span>
-                        {addon.popular && (
-                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-accent/20 text-accent">
-                            Popular
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-muted">+${addon.price} USD / unit</span>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT - Live Branded Product Preview & Instant Quote Panel */}
-        <div id="builder-preview" className="lg:sticky lg:top-24 h-max scroll-mt-24">
-          <div className="bg-bg3 border border-borderLine rounded-3xl p-6 sm:p-7 relative overflow-hidden shadow-2xl">
-            {/* Live Selected Chassis Design Preview */}
-            <div className="w-full aspect-[16/10] relative mb-6 rounded-2xl overflow-hidden border border-borderLine bg-white p-3 flex items-center justify-center">
-              <img
-                src={selectedChassis.image}
-                alt={`Pineapple Crown ${selectedChassis.name} All-in-One Desktop PC`}
-                className="w-full h-full object-contain"
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-2 mb-5 pb-4 border-b border-borderLine">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src="/images/pineapple-crown-logo-light.png"
-                  alt="Pineapple Crown"
-                  className="h-8 w-8 object-contain"
-                />
-                <div>
-                  <span className="text-sm font-heading font-bold text-textPrimary block leading-tight">
-                    {selectedChassis.name}
-                  </span>
-                  <span className="text-[11px] text-muted">{selectedChassis.finish}</span>
-                </div>
-              </div>
-              {hasExtendedWarranty && (
-                <span className="inline-flex items-center gap-1 text-emerald-400 text-xs font-semibold">
-                  <ShieldCheck size={13} /> 24-Mo Warranty
-                </span>
-              )}
-            </div>
-
-            {/* Summary List */}
-            <div className="space-y-2.5 mb-6">
-              {[
-                { label: 'Chassis Design', value: selectedChassis.name },
-                { label: 'Use Case', value: config.useCase.label },
-                { label: 'Processor', value: config.processor.label },
-                { label: 'Memory', value: config.ram.label },
-                { label: 'Storage', value: config.storage.label },
-                { label: 'Display', value: config.displaySize.label },
-              ].map((item, i) => (
-                <div key={i} className="flex justify-between items-center text-sm border-b border-borderLine/50 pb-2">
-                  <span className="text-muted">{item.label}</span>
-                  <span className="font-medium text-textPrimary text-right">{item.value}</span>
-                </div>
-              ))}
-              {config.addons.length > 0 && (
-                <div className="flex justify-between items-start text-sm pt-1">
-                  <span className="text-muted">Add-ons</span>
-                  <span className="font-medium text-textPrimary text-right max-w-[62%] flex flex-wrap justify-end gap-1">
-                    {config.addons.map((a) => (
-                      <span key={a.id} className="bg-bg2 px-2 py-0.5 rounded text-[11px] border border-borderLine">
-                        {a.label.split(' (')[0]}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Price Box */}
-            <div className="bg-bg2 border border-borderLine rounded-xl p-5 mb-5 text-center">
-              <p className="text-xs text-muted uppercase tracking-wider font-bold mb-1">
-                {quantity > 1 ? `Total for ${quantity} Units (USD)` : 'Estimated Price (USD)'}
-              </p>
-              <div className="flex items-baseline justify-center gap-2">
-                <h3 className="text-4xl sm:text-5xl font-heading font-extrabold text-accent">
-                  ${totalPrice.toLocaleString()}
-                </h3>
+            {/* Bulk Quantity */}
+            <div className="bg-white dark:bg-[#0f1523] rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h4 className="font-heading font-bold text-base text-slate-950 dark:text-white">02. Quantity &amp; Fleet Savings</h4>
                 {discountPercent > 0 && (
-                  <span className="text-sm text-muted line-through">${subtotal.toLocaleString()}</span>
+                  <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+                    Saving ${discountAmount.toLocaleString()} ({discountPercent}% off)
+                  </span>
                 )}
               </div>
-              {quantity > 1 && (
-                <p className="text-xs text-emerald-400 font-semibold mt-1">
-                  ${Math.round(totalPrice / quantity).toLocaleString()} / unit after {discountPercent}% bulk discount
-                </p>
-              )}
-              <p className="text-xs text-muted mt-2 inline-flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-accent" /> 12-Month Local Harare Hardware Warranty
-              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+                {QUANTITY_TIERS.map((tier) => {
+                  const isSelected = quantity === tier.qty;
+                  return (
+                    <button
+                      key={tier.qty}
+                      type="button"
+                      onClick={() => setQuantity(tier.qty)}
+                      className={`p-3 rounded-2xl border text-left transition-all ${
+                        isSelected
+                          ? 'border-accent bg-accent/10 ring-1 ring-accent/40'
+                          : 'border-slate-200 hover:border-slate-300 bg-slate-50 dark:border-white/10 dark:hover:border-white/25 dark:bg-[#070a12]/50'
+                      }`}
+                    >
+                      <div className="font-bold text-sm text-slate-950 dark:text-white">{tier.label}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">{tier.badge || 'Standard'}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+                <span>Custom count:</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="500"
+                  value={quantity}
+                  onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                  className="w-20 bg-slate-50 dark:bg-[#070a12] border border-slate-300 dark:border-white/15 rounded-lg px-3 py-1.5 text-slate-950 dark:text-white font-bold text-center focus:outline-none focus:border-accent"
+                />
+                <span>(5+: 5% off &bull; 10+: 10% off &bull; 20+: 15% off)</span>
+              </div>
             </div>
 
-            {/* Clean Hierarchy: 1 Primary + 2 Calm Secondary CTAs */}
-            <div className="space-y-2.5">
-              <button
-                type="button"
-                onClick={() => setShowPdfModal(true)}
-                className="w-full flex items-center justify-center gap-2 bg-accent text-slate-950 font-semibold py-3.5 rounded-xl hover:brightness-110 transition-all text-sm sm:text-base"
-              >
-                <FileText size={17} /> Download Formal PDF Quote
-              </button>
+            {/* Hardware Spec Cards */}
+            {[
+              { key: 'processor', title: '03. Processor', options: PC_OPTIONS.processor },
+              { key: 'ram', title: '04. Memory (RAM)', options: PC_OPTIONS.ram },
+              { key: 'storage', title: '05. SSD Storage', options: PC_OPTIONS.storage },
+              { key: 'displaySize', title: '06. Display Size', options: PC_OPTIONS.displaySize },
+              { key: 'useCase', title: '07. Workload Optimization', options: PC_OPTIONS.useCase },
+            ].map((step) => (
+              <div key={step.key} className="bg-white dark:bg-[#0f1523] rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+                <h4 className="font-heading font-bold text-base text-slate-950 dark:text-white mb-4">{step.title}</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {step.options.map((opt) => {
+                    const isSelected = config[step.key].id === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleSelect(step.key, opt)}
+                        className={`px-4 py-3.5 rounded-2xl border text-left flex items-center justify-between gap-2 transition-all ${
+                          isSelected
+                            ? 'border-accent bg-accent/10 ring-1 ring-accent/40'
+                            : 'border-slate-200 hover:border-slate-300 bg-slate-50 dark:border-white/10 dark:hover:border-white/25 dark:bg-[#070a12]/50'
+                        }`}
+                      >
+                        <span className="text-sm font-medium text-slate-950 dark:text-white">{opt.label}</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          {opt.price === 0 ? 'Included' : `+$${opt.price}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
 
-              <button
-                type="button"
-                onClick={handleSendToWhatsApp}
-                className="w-full flex items-center justify-center gap-2 bg-bg2 border border-borderLine hover:border-slate-500 text-textPrimary font-medium py-3.5 rounded-xl transition-all text-sm"
-              >
-                <MessageCircle size={17} className="text-emerald-400" /> Order / Quote on WhatsApp
-              </button>
-
-              <button
-                type="button"
-                onClick={handleSendToContact}
-                className="w-full flex items-center justify-center gap-1.5 text-muted hover:text-accent font-medium py-2.5 rounded-xl transition-colors text-xs"
-              >
-                Email Custom / Corporate Proposal <ArrowRight size={14} />
-              </button>
+            {/* Accessories & Add-ons */}
+            <div className="bg-white dark:bg-[#0f1523] rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
+              <h4 className="font-heading font-bold text-base text-slate-950 dark:text-white mb-4">08. Accessories &amp; Add-ons</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {PC_OPTIONS.addons.map((addon) => {
+                  const isSelected = config.addons.some((a) => a.id === addon.id);
+                  return (
+                    <label
+                      key={addon.id}
+                      className={`flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
+                        isSelected
+                          ? 'border-accent bg-accent/10 ring-1 ring-accent/40'
+                          : 'border-slate-200 hover:border-slate-300 bg-slate-50 dark:border-white/10 dark:hover:border-white/25 dark:bg-[#070a12]/50'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="w-4 h-4 rounded accent-[#0284c7] dark:accent-[#38bdf8]"
+                        checked={isSelected}
+                        onChange={() => handleAddonToggle(addon)}
+                      />
+                      <div className="flex flex-col flex-grow">
+                        <span className="font-medium text-sm text-slate-950 dark:text-white">{addon.label}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">+${addon.price} USD / unit</span>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -477,22 +466,22 @@ const PCBuilder = () => {
 
       {/* Gated PDF Proforma Quote Modal */}
       {showPdfModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-bg2 border border-borderLine rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#0f1523] text-white border border-white/15 rounded-3xl max-w-md w-full p-7 relative shadow-2xl">
             <button
               type="button"
               onClick={() => setShowPdfModal(false)}
-              className="absolute top-4 right-4 text-muted hover:text-textPrimary p-1"
+              className="absolute top-5 right-5 text-slate-400 hover:text-white p-1"
               aria-label="Close modal"
             >
               <X size={20} />
             </button>
-            <span className="text-accent text-xs font-bold uppercase tracking-wider block mb-2">
+            <p className="text-accent text-xs font-semibold uppercase tracking-wider mb-1.5">
               Instant Procurement Quote
-            </span>
-            <h3 className="text-2xl font-heading font-bold mb-2">Download Your Formal Quote</h3>
-            <p className="text-sm text-muted mb-5">
-              Enter who to address this <strong>${totalPrice.toLocaleString()} USD</strong> Pineapple Crown quotation to. It opens immediately as a print/save-ready PDF.
+            </p>
+            <h3 className="text-2xl font-heading font-bold mb-2 text-white">Download Your Formal Quote</h3>
+            <p className="text-sm text-slate-400 mb-5">
+              Enter who to address this <strong className="text-white">${totalPrice.toLocaleString()} USD</strong> {selectedChassis.name} quotation to. It opens immediately as a print/save-ready PDF.
             </p>
             <form onSubmit={handleGeneratePdfQuote} className="space-y-3.5">
               <input
@@ -500,33 +489,33 @@ const PCBuilder = () => {
                 placeholder="Your Full Name *"
                 value={pdfLead.name}
                 onChange={(e) => setPdfLead({ ...pdfLead, name: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-[#070a12] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-accent"
               />
               <input
                 type="text"
                 placeholder="Company / School Name"
                 value={pdfLead.company}
                 onChange={(e) => setPdfLead({ ...pdfLead, company: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-[#070a12] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-accent"
               />
               <input
                 type="tel"
                 placeholder="WhatsApp / Phone (+263...) *"
                 value={pdfLead.phone}
                 onChange={(e) => setPdfLead({ ...pdfLead, phone: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-[#070a12] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-accent"
               />
               <input
                 type="email"
                 placeholder="Work Email (Optional)"
                 value={pdfLead.email}
                 onChange={(e) => setPdfLead({ ...pdfLead, email: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-[#070a12] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-accent"
               />
               {pdfError && <p className="text-red-400 text-xs">{pdfError}</p>}
               <button
                 type="submit"
-                className="w-full bg-accent text-black font-bold py-3.5 rounded-xl hover:bg-opacity-90 transition-all text-sm"
+                className="w-full bg-white hover:bg-slate-200 text-slate-950 font-semibold py-3.5 rounded-full transition-colors text-sm"
               >
                 Generate Formal Quote PDF →
               </button>
@@ -535,21 +524,23 @@ const PCBuilder = () => {
         </div>
       )}
 
-      {/* Sticky Bottom Bar for Mobile viewports (padded on right to avoid WhatsApp FAB overlap) */}
-      <div className="fixed bottom-0 left-0 w-full z-30 bg-[#0c0f1a]/95 backdrop-blur-md border-t border-borderLine/80 p-3.5 pr-24 flex justify-between items-center lg:hidden shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
-        <div>
-          <span className="text-[10px] text-muted uppercase tracking-wider font-bold block">
-            Pineapple Crown ({quantity}x)
-          </span>
-          <span className="text-xl font-heading font-extrabold text-accent">${totalPrice.toLocaleString()}</span>
+      {/* Sticky Bottom Bar for Mobile — only visible while scrolling #builder */}
+      {isBuilderInView && (
+        <div className="fixed bottom-0 left-0 w-full z-30 bg-white/[0.98] dark:bg-[#070a12]/[0.98] backdrop-blur-md border-t border-slate-200 dark:border-white/10 px-4 py-3 pr-24 flex justify-between items-center lg:hidden shadow-[0_-8px_24px_rgba(15,23,42,0.12)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+          <div>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold block">
+              {selectedChassis.name} ({quantity}x)
+            </span>
+            <span className="text-xl font-heading font-extrabold text-slate-950 dark:text-white">${totalPrice.toLocaleString()}</span>
+          </div>
+          <a
+            href="#builder-preview"
+            className="bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-semibold px-4 py-2 rounded-full text-xs whitespace-nowrap"
+          >
+            View Quote
+          </a>
         </div>
-        <a
-          href="#builder-preview"
-          className="bg-accent text-black font-bold px-4 py-2.5 rounded-lg text-xs tracking-wide uppercase transition-all hover:bg-opacity-90"
-        >
-          View Quote
-        </a>
-      </div>
+      )}
     </section>
   );
 };

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Check, Zap, ShieldCheck, TrendingUp, Handshake, Layers } from 'lucide-react';
 
 const PILLARS = [
-  { icon: Zap, title: 'Fast deployment', text: 'Rapid go-to-market execution with local Harare engineers.' },
+  { icon: Zap, title: 'Fast deployment', text: 'Rapid go-to-market execution with dedicated engineering teams.' },
   { icon: ShieldCheck, title: 'Secure by design', text: 'Enterprise security, backup, and reliability standards.' },
   { icon: TrendingUp, title: 'Scalable solutions', text: 'Architecture that grows smoothly with your business.' },
   { icon: Handshake, title: 'Partnership model', text: 'Always On, Always There — long-term SLA accountability.' },
@@ -37,7 +37,7 @@ const WhyEtechzim = () => {
 
           <ul className="space-y-4">
             {[
-              'Harare-based, nationally & SADC deployed',
+              'Global delivery, enterprise-grade SLA',
               'End-to-end delivery & local warranty ownership',
               'Engineered for real African business conditions',
               'Cross-sector experience: finance, retail, schools & logistics',

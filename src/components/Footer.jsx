@@ -1,7 +1,9 @@
 import { MessageCircle, Mail } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT_EMAIL, trackEvent } from '../utils/leadHelpers';
+import { useTheme } from '../context/ThemeContext';
 
 const Footer = ({ onNavigate }) => {
+  const { isDark } = useTheme();
   const handleRoute = (e, path) => {
     if (onNavigate) {
       e.preventDefault();
@@ -10,7 +12,7 @@ const Footer = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="border-t border-borderLine bg-[#0a0c14] py-14 px-6">
+    <footer className="border-t border-borderLine bg-bg2 dark:bg-[#0a0c14] py-14 px-6 transition-colors">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
         {/* Brand */}
         <div className="md:col-span-1">
@@ -19,11 +21,15 @@ const Footer = ({ onNavigate }) => {
             onClick={(e) => handleRoute(e, '/')}
             className="inline-flex items-center mb-3 hover:opacity-90 transition-opacity"
           >
-            <img src="/logo-transparent.png" alt="eTechZim PVT LTD Logo" className="h-9 w-auto object-contain" />
+            <img
+              src={isDark ? '/logo-transparent.png' : '/logo.png'}
+              alt="eTechZim PVT LTD Logo"
+              className={`h-9 w-auto object-contain ${isDark ? '' : 'mix-blend-multiply'}`}
+            />
           </a>
           <p className="text-[11px] uppercase tracking-[0.2em] text-accent font-bold mb-3">Always On, Always There</p>
           <p className="text-xs text-muted leading-relaxed">
-            Harare-based enterprise technology &amp; software partner delivering Custom Software, Pineapple Crown All-in-One PCs, 3D Hologram Displays, AI WhatsApp Automation, and Zero-Downtime Networks across Zimbabwe &amp; SADC.
+            Global enterprise technology &amp; software partner delivering Custom Software, Pineapple Crown All-in-One PCs, 3D Hologram Displays, AI WhatsApp Automation, and Zero-Downtime Networks worldwide.
           </p>
         </div>
 
@@ -72,7 +78,7 @@ const Footer = ({ onNavigate }) => {
 
         {/* Direct Contact */}
         <div>
-          <h4 className="font-heading font-bold text-sm text-textPrimary uppercase tracking-wider mb-4">Harare Sales Desk</h4>
+          <h4 className="font-heading font-bold text-sm text-textPrimary uppercase tracking-wider mb-4">Sales &amp; Support Desk</h4>
           <div className="space-y-3">
             <a
               href={buildWhatsAppUrl("Hi eTechZim! I'd like to discuss a project.")}
@@ -88,7 +94,7 @@ const Footer = ({ onNavigate }) => {
                 <Mail size={16} /> {CONTACT_EMAIL}
               </a>
             </div>
-            <p className="text-xs text-muted/80">Harare, Zimbabwe &bull; Serving Nationwide &amp; SADC</p>
+            <p className="text-xs text-muted/80">Serving Clients Worldwide &bull; Zimbabwe HQ</p>
           </div>
         </div>
       </div>

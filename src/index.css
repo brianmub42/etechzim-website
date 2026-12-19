@@ -6,13 +6,25 @@
 
 @layer base {
   :root {
-    --bg: #0b1120;
-    --bg2: #111827;
-    --bg3: #172033;
+    --bg: #f8fafc;
+    --bg2: #ffffff;
+    --bg3: #f1f5f9;
+    --accent: #0284c7;
+    --accent2: #4f46e5;
+    --accent3: #059669;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.11);
+  }
+
+  .dark {
+    --bg: #070a12;
+    --bg2: #0f1523;
+    --bg3: #151d30;
     --accent: #38bdf8;
     --accent2: #6366f1;
     --accent3: #10b981;
-    --text: #f1f5f9;
+    --text: #f8fafc;
     --muted: #94a3b8;
     --border: rgba(148, 163, 184, 0.14);
   }
@@ -27,41 +39,47 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.7;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    letter-spacing: -0.02em;
-    color: var(--text);
+    letter-spacing: -0.025em;
   }
 }
 
-/* Subtle ambient background glow instead of harsh grid lines */
+/* Subtle ambient depth (light & dark) */
 .grid-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.06), transparent 42%),
-    radial-gradient(circle at 82% 28%, rgba(99, 102, 241, 0.05), transparent 45%);
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(2, 132, 199, 0.06), transparent 70%),
+    radial-gradient(circle at 85% 30%, rgba(79, 70, 229, 0.04), transparent 45%);
   z-index: 0;
+}
+
+.dark .grid-overlay {
+  background:
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(56, 189, 248, 0.09), transparent 70%),
+    radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.06), transparent 45%);
 }
 
 @layer utilities {
   .clip-pill {
     border-radius: 9999px;
   }
-  .border-glow {
-    border-color: var(--border);
-  }
   .text-gradient {
     @apply bg-clip-text text-transparent bg-accent-gradient;
   }
   .marquee-mask {
-    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  .marquee-mask-light {
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
 }
 

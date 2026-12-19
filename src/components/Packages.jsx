@@ -8,7 +8,7 @@ const TABS = [
   {
     id: 'hologram',
     label: '3D Hologram Rentals',
-    subtitle: 'Turnkey rentals for expos (ZITF / Harare Show), launches, and retail storefronts.',
+    subtitle: 'Turnkey rentals for trade expos, launches, conferences, and retail storefronts.',
     serviceName: 'Hologram Fan Displays (Purchase / Rental)',
     plans: [
       {
@@ -21,7 +21,7 @@ const TABS = [
           '1× High-Definition 65cm 3D Hologram Fan',
           'Protective floor stand & safety enclosure',
           '1× Custom 3D animated logo/product visual',
-          'Delivery, setup & teardown in Harare',
+          'Delivery, setup & full teardown included',
         ],
         budget: 'Prefer to discuss',
       },
@@ -31,7 +31,7 @@ const TABS = [
         cadence: 'Exhibition package',
         badge: 'Most Popular',
         featured: true,
-        desc: 'Command the aisle at ZITF, Harare Agricultural Show, or conferences.',
+        desc: 'Command the aisle at international expos, trade shows, or flagship conferences.',
         features: [
           '2× Synced Hologram Fans or 1× Large 100cm Unit',
           '3× Custom 3D product & brand animations',
@@ -101,7 +101,7 @@ const TABS = [
           'Custom LLM workflows on private company data',
           'ERP / CRM / Banking API deep integrations',
           'Staff training & change management workshops',
-          'Dedicated Harare engineering SLA',
+          'Dedicated engineering & priority SLA',
         ],
         budget: '$10,000+',
       },
@@ -118,10 +118,10 @@ const TABS = [
         price: '$199',
         cadence: '/ month',
         badge: 'Up to 15 Users',
-        desc: 'Reliable IT & network support for growing Harare offices.',
+        desc: 'Reliable IT & network support for growing teams and offices.',
         features: [
           'Proactive Wi-Fi & router health monitoring',
-          'Remote helpdesk + 2 on-site Harare visits/month',
+          'Remote helpdesk + 2 scheduled on-site visits/month',
           'Endpoint security & automated cloud backups',
           'Priority hardware warranty support',
         ],
@@ -137,7 +137,7 @@ const TABS = [
         features: [
           'Automatic Fiber + Starlink/LTE failover setup',
           'Enterprise Wi-Fi 6 & segmented guest/POS VLANs',
-          'Unlimited remote support + 4-hour Harare on-site SLA',
+          'Unlimited remote support + 4-hour rapid response SLA',
           'Quarterly cybersecurity & infrastructure audit',
         ],
         budget: 'Monthly Retainer / Discuss',
@@ -161,7 +161,7 @@ const TABS = [
   {
     id: 'software',
     label: 'Custom Software',
-    subtitle: 'Full-stack web apps, mobile apps, and ClicknPay-ready business systems built in Harare.',
+    subtitle: 'Full-stack web apps, mobile apps, and ClicknPay-ready business systems built for scale.',
     serviceName: 'Software Development',
     plans: [
       {
@@ -174,7 +174,7 @@ const TABS = [
           'Modern responsive web app engineered for speed',
           'Role-based access, audit logs & automated reports',
           'ClicknPay & local payment gateway integration',
-          'Local Harare training, handover & maintenance SLA',
+          'Full team training, handover & maintenance SLA',
         ],
         budget: '$2,000–$10,000',
       },
@@ -203,7 +203,7 @@ const TABS = [
           'Bespoke ERP/CRM modules & legacy system migration',
           'Secure REST/webhook integrations with banks & ClicknPay',
           'High-availability cloud or on-premise deployment',
-          'Dedicated Harare engineering & 24/7 support SLA',
+          'Dedicated engineering & 24/7 support SLA',
         ],
         budget: '$10,000+',
       },
@@ -217,7 +217,7 @@ const Packages = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
-  const [isUserLocked, setIsUserLocked] = useState(false);
+  const [isUserLocked, setIsUserLocked] = useState(true);
   const { prefillQuote } = useLead();
 
   const activeTab = TABS[activeIndex] || TABS[0];
@@ -297,7 +297,7 @@ const Packages = () => {
                   type="button"
                   onClick={() => handleSelectTab(idx)}
                   className={`relative px-5 py-2.5 rounded-xl font-medium text-sm transition-colors overflow-hidden ${
-                    isActive ? 'text-slate-950 font-semibold' : 'text-muted hover:text-textPrimary'
+                    isActive ? 'text-white dark:text-slate-950 font-semibold' : 'text-muted hover:text-textPrimary'
                   }`}
                 >
                   {isActive && (
@@ -342,10 +342,10 @@ const Packages = () => {
             <motion.div
               key={activeTab.id}
               custom={direction}
-              initial={{ opacity: 0, x: direction * 36 }}
+              initial={{ opacity: 0.9, x: direction * 20 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -36 }}
-              transition={{ duration: 0.28, ease: 'easeOut' }}
+              exit={{ opacity: 0, x: direction * -20 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
               className="grid grid-cols-1 lg:grid-cols-3 gap-8"
             >
               {activeTab.plans.map((plan) => (
@@ -388,10 +388,10 @@ const Packages = () => {
                     <button
                       type="button"
                       onClick={() => handleRequestProposal(plan)}
-                      className={`w-full py-3.5 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-1.5 transition-all ${
+                      className={`w-full py-3.5 px-5 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-1.5 transition-all ${
                         plan.featured
-                          ? 'bg-accent text-slate-950 hover:brightness-110'
-                          : 'bg-bg3 border border-borderLine hover:border-slate-400 text-textPrimary'
+                          ? 'bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200'
+                          : 'bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 dark:bg-white/[0.06] dark:border-white/15 dark:hover:border-white/30 dark:text-textPrimary'
                       }`}
                     >
                       Request Formal Quote <ArrowRight size={15} />
@@ -399,7 +399,7 @@ const Packages = () => {
                     <button
                       type="button"
                       onClick={() => handleWhatsAppBook(plan)}
-                      className="w-full py-2.5 px-4 rounded-xl text-muted hover:text-textPrimary font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="w-full py-2.5 px-4 rounded-full text-muted hover:text-textPrimary font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <MessageCircle size={14} className="text-emerald-400" /> Or enquire on WhatsApp
                     </button>

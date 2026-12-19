@@ -139,7 +139,7 @@ const Testimonials = () => {
             <span className="text-accent text-xs font-bold uppercase tracking-wider">For Procurement, Schools &amp; Corporates</span>
             <h3 className="text-2xl font-heading font-bold mt-1 mb-1.5">Need Our Official Company Profile?</h3>
             <p className="text-sm text-muted">
-              Download the eTechZim PVT LTD Corporate Profile (PDF) covering our Pineapple Crown PCs, 3D Holograms, AI Automation, SLAs, and Harare support credentials for vendor onboarding.
+              Download the eTechZim PVT LTD Corporate Profile (PDF) covering our Pineapple Crown PCs, 3D Holograms, AI Automation, SLAs, and engineering credentials for vendor onboarding.
             </p>
           </div>
         </div>
@@ -176,14 +176,14 @@ const Testimonials = () => {
                 placeholder="Your Full Name *"
                 value={lead.name}
                 onChange={(e) => setLead({ ...lead, name: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-bg dark:bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
               />
               <input
                 type="text"
                 placeholder="Company / School / Organisation"
                 value={lead.company}
                 onChange={(e) => setLead({ ...lead, company: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-bg dark:bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
               />
               <input
                 type="text"
@@ -191,7 +191,7 @@ const Testimonials = () => {
                 placeholder="WhatsApp Number or Work Email *"
                 value={lead.contact}
                 onChange={(e) => setLead({ ...lead, contact: e.target.value })}
-                className="w-full bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
+                className="w-full bg-bg dark:bg-[#0a0c14] border border-borderLine rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent"
               />
               <button
                 type="submit"
