@@ -11,6 +11,9 @@ const DATA_FILE = path.join(DATA_DIR, 'leads.json');
 const ADMIN_PASSWORD = process.env.LEADS_ADMIN_PASSWORD || 'etechzim-admin-2026';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const WEBHOOK_NOTIFY_URL = process.env.WEBHOOK_NOTIFY_URL || '';
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || 'info@etechzim.co.zw';
+const WEB3FORMS_KEY = process.env.WEB3FORMS_KEY || '';
+const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://etechzim.co.zw';
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(DATA_FILE)) {
@@ -84,19 +87,85 @@ function csvEscape(value) {
   return str;
 }
 
-async function notifyWebhook(lead) {
-  if (!WEBHOOK_NOTIFY_URL) return;
-  try {
-    await fetch(WEBHOOK_NOTIFY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: `New eTechZim Lead: ${lead.name} (${lead.service}) — ${lead.phone || lead.email}`,
-        lead,
-      }),
-    });
-  } catch {
-    // Non-blocking notification
+async function notifyLead(lead) {
+  const subject = `New eTechZim Lead: ${lead.service} — ${lead.name}`;
+  const utmSummary = [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ');
+  const summaryLines = [
+    `Lead ID: ${lead.id}`,
+    `Name: ${lead.name}`,
+    lead.company ? `Company/School: ${lead.company}` : null,
+    lead.phone ? `Phone/WhatsApp: ${lead.phone}` : null,
+    lead.email ? `Email: ${lead.email}` : null,
+    `Service: ${lead.service}`,
+    `Budget: ${lead.budget}`,
+    `Source: ${lead.source}`,
+    utmSummary ? `Ad Campaign (UTM): ${utmSummary}` : null,
+    lead.message ? `\nDetails:\n${lead.message}` : null,
+    `\nManage in CRM: ${SITE_ORIGIN}/admin`,
+  ].filter(Boolean).join('\n');
+
+  // 1. Optional custom webhook (Slack / n8n / Make / Discord)
+  if (WEBHOOK_NOTIFY_URL) {
+    try {
+      await fetch(WEBHOOK_NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: `${subject}\n${summaryLines}`, lead }),
+      });
+    } catch {
+      // Non-blocking
+    }
+  }
+
+  // 2. Instant Email Alert via Web3Forms (if key configured) or FormSubmit.co
+  if (WEB3FORMS_KEY) {
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: 'eTechZim Website CRM',
+          replyto: lead.email || undefined,
+          message: summaryLines,
+        }),
+      });
+      return;
+    } catch {
+      // Fall through to FormSubmit
+    }
+  }
+
+  if (NOTIFY_EMAIL) {
+    try {
+      await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(NOTIFY_EMAIL)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Origin: SITE_ORIGIN,
+          Referer: `${SITE_ORIGIN}/`,
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: 'table',
+          Lead_ID: lead.id,
+          Name: lead.name,
+          Company: lead.company || '-',
+          Phone_WhatsApp: lead.phone || '-',
+          Email: lead.email || '-',
+          Service: lead.service,
+          Budget: lead.budget,
+          Source: lead.source,
+          Ad_UTM: utmSummary || '-',
+          Message: lead.message || '-',
+          CRM_Dashboard: `${SITE_ORIGIN}/admin`,
+        }),
+      });
+    } catch {
+      // Non-blocking
+    }
   }
 }
 
@@ -172,7 +241,7 @@ const server = http.createServer(async (req, res) => {
       const leads = readLeads();
       leads.unshift(lead);
       writeLeads(leads);
-      notifyWebhook(lead);
+      notifyLead(lead);
 
       sendJson(res, 201, { ok: true, id: lead.id });
     } catch (err) {
