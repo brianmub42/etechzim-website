@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eTechZim — Lead CRM Dashboard</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #0284c7; --green: #059669; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .wrap { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
+    .login-card { max-width: 400px; margin: 90px auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 10px 30px rgba(15,23,42,0.06); }
+    .login-card h2 { margin: 0 0 8px; }
+    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    input, select, textarea { font-family: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%; background: #fff; color: var(--text); }
+    button { font-family: inherit; font-size: 13px; font-weight: 600; border: none; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+    .btn-primary { background: #0f172a; color: #fff; }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-wa { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-block; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi strong { font-size: 28px; display: block; margin-top: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    .toolbar input { max-width: 280px; }
+    .toolbar select { max-width: 190px; }
+    .list { display: grid; gap: 12px; }
+    .lead-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: grid; gap: 10px; }
+    .lead-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
+    .st-new { background: #e0f2fe; color: #0369a1; }
+    .st-contacted { background: #fef3c7; color: #b45309; }
+    .st-qualified { background: #ede9fe; color: #6d28d9; }
+    .st-won { background: #dcfce7; color: #15803d; }
+    .st-lost { background: #f1f5f9; color: #64748b; }
+    .meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .msg { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; white-space: pre-wrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-card">
+    <h2>eTechZim Lead CRM</h2>
+    <p>Sign in with your admin password to view and manage website leads.</p>
+    <form id="loginForm" style="display:grid;gap:12px;">
+      <input id="pwInput" type="password" placeholder="Admin Password" required />
+      <button type="submit" class="btn-primary">Sign In →</button>
+      <div id="loginErr" style="color:#dc2626;font-size:13px;"></div>
+    </form>
+  </div>
+
+  <div id="appView" class="hidden">
+    <div class="topbar">
+      <h1>eTechZim — Lead CRM Dashboard</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" id="refreshBtn">Refresh</button>
+        <button class="btn-outline" id="exportBtn">Export CSV</button>
+        <button class="btn-outline" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="text" placeholder="Search name, company, phone, service..." />
+        <select id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="qualified">Qualified</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+        <select id="serviceFilter">
+          <option value="all">All Verticals</option>
+          <option value="pineapple">All-in-One PCs</option>
+          <option value="software">Custom Software</option>
+          <option value="hologram">3D Holograms</option>
+          <option value="ai">AI Automation</option>
+          <option value="network">Managed IT</option>
+        </select>
+      </div>
+
+      <div class="list" id="leadList"></div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'etechzim_admin_pw';
+    let leads = [];
+
+    const loginView = document.getElementById('loginView');
+    const appView = document.getElementById('appView');
+    const loginErr = document.getElementById('loginErr');
+
+    function getPw() { return sessionStorage.getItem(KEY) || ''; }
+
+    async function fetchLeads() {
+      const res = await fetch('/api/leads', { headers: { 'X-Admin-Password': getPw() } });
+      if (res.status === 401) {
+        sessionStorage.removeItem(KEY);
+        loginView.classList.remove('hidden');
+        appView.classList.add('hidden');
+        return false;
+      }
+      const data = await res.json();
+      leads = data.leads || [];
+      render();
+      return true;
+    }
+
+    function formatWaLink(lead) {
+      const digits = (lead.phone || '').replace(/[^\d]/g, '');
+      const text = encodeURIComponent(`Hi ${lead.name}, thank you for your enquiry with eTechZim regarding ${lead.service}. How can we assist you today?`);
+      return digits ? `https://wa.me/${digits}?text=${text}` : '';
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function render() {
+      const total = leads.length;
+      const newCount = leads.filter((l) => l.status === 'new').length;
+      const pcCount = leads.filter((l) => /pineapple|pc/i.test(l.service + ' ' + l.source)).length;
+      const swCount = leads.filter((l) => /software|clicknpay/i.test(l.service + ' ' + l.source)).length;
+
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span>Total Leads</span><strong>${total}</strong></div>
+        <div class="kpi"><span>New (Uncontacted)</span><strong style="color:#0284c7">${newCount}</strong></div>
+        <div class="kpi"><span>All-in-One PC Leads</span><strong>${pcCount}</strong></div>
+        <div class="kpi"><span>Custom Software Leads</span><strong>${swCount}</strong></div>
+      `;
+
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const st = document.getElementById('statusFilter').value;
+      const sv = document.getElementById('serviceFilter').value;
+
+      const filtered = leads.filter((l) => {
+        if (st !== 'all' && l.status !== st) return false;
+        if (sv !== 'all' && !(`${l.service} ${l.source}`.toLowerCase().includes(sv))) return false;
+        if (q && !(`${l.name} ${l.company} ${l.phone} ${l.email} ${l.service} ${l.message}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('leadList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="lead-card" style="text-align:center;color:#64748b;">No leads match your filter yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((l) => {
+        const wa = formatWaLink(l);
+        const utm = [l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(' / ');
+        return `
+          <div class="lead-card">
+            <div class="lead-head">
+              <div>
+                <strong>${escapeHtml(l.name)}</strong> ${l.company ? `<span style="color:#64748b">(${escapeHtml(l.company)})</span>` : ''}
+                <div class="meta" style="margin-top:4px;">
+                  <span><strong>Service:</strong> ${escapeHtml(l.service)}</span>
+                  <span><strong>Budget:</strong> ${escapeHtml(l.budget)}</span>
+                  <span><strong>Source:</strong> ${escapeHtml(l.source)}</span>
+                  ${utm ? `<span><strong>Ad UTM:</strong> ${escapeHtml(utm)}</span>` : ''}
+                  <span>${new Date(l.createdAt).toLocaleString()}</span>
+                </div>
+              </div>
+              <span class="badge st-${escapeHtml(l.status)}">${escapeHtml(l.status)}</span>
+            </div>
+            <div class="meta">
+              ${l.phone ? `<span>📞 ${escapeHtml(l.phone)}</span>` : ''}
+              ${l.email ? `<span>✉️ <a href="mailto:${escapeHtml(l.email)}">${escapeHtml(l.email)}</a></span>` : ''}
+            </div>
+            ${l.message ? `<div class="msg">${escapeHtml(l.message)}</div>` : ''}
+            <div class="actions">
+              <select style="width:auto" onchange="updateStatus('${escapeHtml(l.id)}', this.value)">
+                ${['new', 'contacted', 'qualified', 'won', 'lost'].map((opt) => `<option value="${opt}" ${l.status === opt ? 'selected' : ''}>Status: ${opt}</option>`).join('')}
+              </select>
+              ${wa ? `<a class="btn-wa" target="_blank" rel="noopener" href="${wa}">Reply on WhatsApp →</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updateStatus = async (id, status) => {
+      await fetch(`/api/leads/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Password': getPw() },
+        body: JSON.stringify({ status }),
+      });
+      await fetchLeads();
+    };
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErr.textContent = '';
+      sessionStorage.setItem(KEY, document.getElementById('pwInput').value);
+      const ok = await fetchLeads();
+      if (ok) {
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
+      } else {
+        loginErr.textContent = 'Invalid admin password.';
+      }
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchLeads);
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      window.open(`/api/leads/export.csv?key=${encodeURIComponent(getPw())}`, '_blank');
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(KEY);
+      location.reload();
+    });
+    ['searchInput', 'statusFilter', 'serviceFilter'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', render);
+    });
+
+    if (getPw()) {
+      fetchLeads().then((ok) => {
+        if (ok) {
+          loginView.classList.add('hidden');
+          appView.classList.remove('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

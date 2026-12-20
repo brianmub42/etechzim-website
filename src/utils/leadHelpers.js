@@ -42,10 +42,42 @@ export function trackEvent(eventName, params = {}) {
 }
 
 /**
+ * Capture & persist UTM ad parameters for lead attribution.
+ */
+function captureUtmParams() {
+  try {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    const found = {};
+    keys.forEach((k) => {
+      const val = params.get(k);
+      if (val) found[k] = val;
+    });
+    if (Object.keys(found).length > 0) {
+      window.sessionStorage.setItem('etechzim_utm', JSON.stringify(found));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function getUtmParams() {
+  try {
+    if (typeof window === 'undefined') return {};
+    const raw = window.sessionStorage.getItem('etechzim_utm');
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
  * Initialize GA4, Meta Pixel, and Microsoft Clarity if environment IDs are provided.
  */
 export function initAnalytics() {
   if (typeof window === 'undefined') return;
+  captureUtmParams();
 
   const ga4Id = import.meta.env.VITE_GA4_ID;
   if (ga4Id && !document.getElementById('ga4-script')) {
@@ -103,13 +135,15 @@ export function initAnalytics() {
 }
 
 /**
- * Submit a lead to a configured webhook/Formspree/Web3Forms endpoint.
- * Falls back cleanly so leads can always be dispatched via email/WhatsApp without silent loss.
+ * Submit a lead to the self-hosted Contabo CRM API (/api/leads) or configured VITE_FORM_ENDPOINT.
+ * Falls back cleanly to FormSubmit.co so no lead is ever silently lost.
  */
 export async function submitLead(payload) {
-  const endpoint = import.meta.env.VITE_FORM_ENDPOINT;
+  const endpoint = import.meta.env.VITE_FORM_ENDPOINT || '/api/leads';
+  const utm = getUtmParams();
   const enriched = {
     ...payload,
+    ...utm,
     submittedAt: new Date().toISOString(),
     pageUrl: typeof window !== 'undefined' ? window.location.href : '',
   };
@@ -118,9 +152,10 @@ export async function submitLead(payload) {
     service: payload.service || 'General',
     budget: payload.budget || 'Unspecified',
     source: payload.source || 'contact_form',
+    ...utm,
   });
 
-  if (endpoint) {
+  try {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
@@ -130,10 +165,11 @@ export async function submitLead(payload) {
       body: JSON.stringify(enriched),
     });
 
-    if (!response.ok) {
-      throw new Error(`Submission failed (${response.status})`);
+    if (response.ok) {
+      return { mode: 'crm_api', ok: true };
     }
-    return { mode: 'webhook', ok: true };
+  } catch {
+    // Self-hosted API unreachable (e.g. local preview without server) — fall back to FormSubmit
   }
 
   // Fallback: Use FormSubmit.co AJAX endpoint targeting info@etechzim.co.zw

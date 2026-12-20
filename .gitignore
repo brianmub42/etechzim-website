@@ -28,3 +28,7 @@ dist-ssr
 .env.local
 .env.*.local
 
+# Self-hosted lead CRM data & deployment archives
+server/data/
+*.zip
+

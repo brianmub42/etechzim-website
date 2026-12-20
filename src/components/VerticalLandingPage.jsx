@@ -6,14 +6,14 @@ import PineappleCrownShowcase from './PineappleCrownShowcase';
 
 export const VERTICAL_PAGES = {
   '/pineapple-crown-all-in-one-pc': {
-    metaTitle: 'Pineapple Crown All-in-One Desktop PCs | eTechZim Zimbabwe',
+    metaTitle: 'Pineapple Crown All-in-One Desktop PCs | eTechZim',
     metaDesc:
-      'Custom Pineapple Crown All-in-One desktop computers in Harare, Zimbabwe. Sleek, space-saving, energy-efficient desktops starting at $580 USD with 12-month Harare warranty and corporate bulk discounts.',
+      'Custom Pineapple Crown All-in-One desktop computers. Sleek, space-saving, energy-efficient desktops starting at $580 USD with 12-month hardware warranty and corporate bulk discounts.',
     badge: 'Pineapple Crown Series by eTechZim',
     logo: '/images/pineapple-crown-logo-light.png',
     headline: 'Sleek, Custom-Built All-in-One Desktop PCs',
     subheadline:
-      'Upgrade your office, school lab, or reception desk with cable-free, energy-efficient performance. Pineapple Crown All-in-One PCs start at $580 USD with 12-month local Harare warranty and up to 15% off for corporate fleets.',
+      'Upgrade your office, school lab, or reception desk with cable-free, energy-efficient performance. Pineapple Crown All-in-One PCs start at $580 USD with 12-month hardware warranty and up to 15% off for corporate fleets.',
     image: '/images/pineapple-crown-aio.jpg',
     serviceKey: 'Pineapple Crown All-in-One PCs',
     defaultBudget: '$500–$2,000',
@@ -23,7 +23,7 @@ export const VERTICAL_PAGES = {
       'Energy-efficient low-power draw ideal for modern offices & solar/inverter setups',
       'Scale up to Core i9, 64GB RAM, 2TB SSD & 32" 4K displays',
       'Corporate fleet discounts: 5% off (5+), 10% off (10+), 15% off (20+ units)',
-      '12-Month Local Harare Hardware Warranty (optional 24-month upgrade)',
+      '12-Month Hardware Warranty (optional 24-month upgrade)',
     ],
     tiers: [
       { name: 'Office Starter', price: '$580', detail: 'i3 • 8GB • 256GB NVMe SSD • 21.5" Full HD' },
@@ -175,6 +175,10 @@ export const VERTICAL_PAGES = {
     ],
   },
 };
+
+// Clean global ad-friendly URL aliases
+VERTICAL_PAGES['/all-in-one-pcs'] = VERTICAL_PAGES['/pineapple-crown-all-in-one-pc'];
+VERTICAL_PAGES['/custom-software'] = VERTICAL_PAGES['/software-development-zimbabwe'];
 
 const VerticalLandingPage = ({ path, onNavigate }) => {
   const page = VERTICAL_PAGES[path];

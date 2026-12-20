@@ -1,0 +1,16 @@
+[Unit]
+Description=eTechZim Self-Hosted Lead Capture API & Admin CRM
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/etechzim-src/server
+Environment=PORT=4050
+Environment=LEADS_DATA_DIR=/var/lib/etechzim-leads
+Environment=LEADS_ADMIN_PASSWORD=CHANGE_ME_STRONG_PASSWORD
+ExecStart=/usr/bin/node /root/etechzim-src/server/index.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
